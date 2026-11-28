@@ -86,6 +86,7 @@ public class HUDTunel : MonoBehaviour
 
         var rtBtn = Caja(res, "BtnMenuTunel", new Vector2(0.5f, 0f), new Vector2(0f, 22f), new Vector2(320f, 48f), Ambar);
         rtBtn.pivot = new Vector2(0.5f, 0f);
+        rtBtn.gameObject.SetActive(ConfiguracionJuego.UIInicialActiva);
         var btn = rtBtn.gameObject.AddComponent<Button>();
         btn.onClick.AddListener(() => CargadorEscenasSeguro.IntentarCargar("MenuPrincipal"));
         var txtBtn = Texto(rtBtn, "Volver al Menú Principal", Vector2.zero, new Vector2(320f, 48f), 20, Color.black, TextAnchor.MiddleCenter);

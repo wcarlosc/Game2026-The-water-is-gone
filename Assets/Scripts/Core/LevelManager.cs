@@ -19,6 +19,7 @@ public class LevelManager : MonoBehaviour
     public int puntajeInicial = 100;
     public int puntosPorChoque = 20;
     public int choquesParaReiniciar = 5;
+    public string textoSinEnergia = "Sin combustible";
 
     public float Energia { get; private set; }
     public float EnergiaInicial { get; private set; }
@@ -46,7 +47,7 @@ public class LevelManager : MonoBehaviour
     void Start()
     {
         CargadorEscenasSeguro.AsegurarEventSystemInputSystem();
-        MisionTutorialUI.AsegurarEnEscena();
+        if (ConfiguracionJuego.UIInicialActiva) MisionTutorialUI.AsegurarEnEscena();
         inicioNivelTiempo = Time.time;
         GameManager.Instancia.Telemetria.IniciarNivel(SceneManager.GetActiveScene().name, EnergiaInicial);
         if (Mensaje != null) Mensaje(objetivo, 4f);
@@ -59,7 +60,7 @@ public class LevelManager : MonoBehaviour
         if (Energia <= 0f)
         {
             Energia = 0f;
-            Reiniciar("Sin combustible");
+            Reiniciar(textoSinEnergia);
         }
     }
 
@@ -148,9 +149,9 @@ public class LevelManager : MonoBehaviour
                 SceneManager.LoadScene(sig);
                 yield break;
             }
-            if (Resultado != null) Resultado(txt + "\n\nFin de los túneles");
+            if (Resultado != null) Resultado(txt + "\n\nContinuará…");
             yield break;
         }
-        if (Resultado != null) Resultado(txt + "\n\n(Falta la escena " + destino + ")");
+        if (Resultado != null) Resultado(txt + "\n\nContinuará…");
     }
 }

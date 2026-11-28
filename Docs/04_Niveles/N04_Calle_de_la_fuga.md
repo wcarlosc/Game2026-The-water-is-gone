@@ -2,7 +2,7 @@
 tags: [the-water-is-gone, nivel]
 nivel: 4
 escena: LVL_04_CalleFuga
-estado: diseño
+estado: implementado (primera versión)
 ---
 # N04 · Calle de la fuga — "El tubo que brama"
 

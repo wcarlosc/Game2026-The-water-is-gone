@@ -2,7 +2,7 @@
 tags: [the-water-is-gone, nivel]
 nivel: 3
 escena: LVL_03_PatioCentral
-estado: diseño
+estado: implementado (primera versión)
 ---
 # N03 · Patio de la central — "Primera gota"
 

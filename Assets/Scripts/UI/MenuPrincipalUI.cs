@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -8,13 +7,9 @@ using UnityEditor;
 
 // Menu principal construido por codigo: titulo, guion corto,
 // inicio de mision, ventana modal de creditos y salida segura.
+// Se muestra solo si ConfiguracionJuego.UIInicialActiva es true.
 public class MenuPrincipalUI : MonoBehaviour
 {
-    static readonly Color FondoPanel = new Color(0.05f, 0.08f, 0.11f, 0.86f);
-    static readonly Color FondoModal = new Color(0.04f, 0.06f, 0.09f, 0.96f);
-    static readonly Color Ambar = new Color(1f, 0.62f, 0.10f);
-    static readonly Color Cian = new Color(0.15f, 0.78f, 0.85f);
-
     [Header("Navegacion")]
     public string escenaIniciarMision = "LVL_01_GaleriaCaptacion";
 
@@ -27,8 +22,8 @@ public class MenuPrincipalUI : MonoBehaviour
         "Aragon Carpio, Fredy Jose"
     };
 
-    Font fuente;
     GameObject modalCreditos;
+    CanvasGroup grupo;
 
     public static void AsegurarEventSystem()
     {
@@ -37,13 +32,21 @@ public class MenuPrincipalUI : MonoBehaviour
 
     void Start()
     {
+        // UI inicial desactivada: se entra directo al primer nivel.
+        if (!ConfiguracionJuego.UIInicialActiva)
+        {
+            CargadorEscenasSeguro.IntentarCargar(ConfiguracionJuego.PrimerNivel);
+            return;
+        }
         AsegurarEventSystem();
-        fuente = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         ConstruirInterfaz();
     }
 
     void Update()
     {
+        if (!ConfiguracionJuego.UIInicialActiva) return;
+        if (grupo != null) grupo.alpha = Mathf.MoveTowards(grupo.alpha, 1f, Time.unscaledDeltaTime * 1.2f);
+
         var kb = Keyboard.current;
         if (kb == null) return;
 
@@ -60,70 +63,33 @@ public class MenuPrincipalUI : MonoBehaviour
 
     void ConstruirInterfaz()
     {
-        var canvasGo = new GameObject("Menu_Canvas");
-        canvasGo.transform.SetParent(transform, false);
-        var canvas = canvasGo.AddComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 20;
+        Vector2 izq = new Vector2(0f, 0.5f), centro = Vector2.one * 0.5f, arribaIzq = new Vector2(0f, 1f);
+        Vector2 arriba = new Vector2(0.5f, 1f), abajo = new Vector2(0.5f, 0f);
+        var lienzo = UIEstilo.Lienzo(transform, "Menu_Canvas", 20);
+        grupo = lienzo.gameObject.AddComponent<CanvasGroup>();
+        grupo.alpha = 0f;
 
-        var scaler = canvasGo.AddComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1920f, 1080f);
-        scaler.matchWidthOrHeight = 0.5f;
-        canvasGo.AddComponent<GraphicRaycaster>();
+        // Degradado lateral: deja ver el lavadero y da contraste a las letras.
+        UIEstilo.Panel(lienzo.transform, "Degradado", izq, izq, Vector2.zero, new Vector2(1300f, 1200f), new Color(0.03f, 0.07f, 0.10f, 0.92f), UIEstilo.Degradado);
+        var col = UIEstilo.Panel(lienzo.transform, "Columna", izq, izq, new Vector2(130f, 0f), new Vector2(760f, 760f), Color.clear);
 
-        // Tarjeta lateral izquierda para dejar visible la vinyeta 3D del lavadero andino.
-        var panel = CrearCaja(canvasGo.transform, "PanelMenu", new Vector2(0f, 0.5f), new Vector2(70f, 0f),
-            new Vector2(760f, 580f), FondoPanel, new Vector2(0f, 0.5f));
+        UIEstilo.Panel(col, "Franja", arribaIzq, arribaIzq, new Vector2(0f, -60f), new Vector2(84f, 8f), UIEstilo.Cian);
+        var titulo = UIEstilo.Texto(col, subtituloJuego, arribaIzq, arribaIzq, new Vector2(0f, -90f), new Vector2(900f, 100f), 78, UIEstilo.Crema, TextAnchor.MiddleLeft, FontStyle.Bold);
+        UIEstilo.Sombra(titulo, 0.5f);
+        UIEstilo.Texto(col, "Una rotura dejó secos los grifos de las terrazas altas.\nSigue el agua. Devuélvela al barrio.",
+            arribaIzq, arribaIzq, new Vector2(0f, -206f), new Vector2(680f, 90f), 27, UIEstilo.CremaSuave, TextAnchor.UpperLeft);
 
-        CrearTexto(panel, subtituloJuego,
-            new Vector2(44f, -40f), new Vector2(670f, 68f), 50, Ambar, TextAnchor.MiddleLeft, FontStyle.Bold);
+        UIEstilo.Boton(col, "Jugar", arribaIzq, arribaIzq, new Vector2(0f, -350f), new Vector2(360f, 76f), UIEstilo.Ambar, UIEstilo.TintaFuerte, IniciarMision);
+        UIEstilo.Boton(col, "Créditos", arribaIzq, arribaIzq, new Vector2(0f, -444f), new Vector2(360f, 64f), new Color(1f, 1f, 1f, 0.12f), UIEstilo.Crema, () => AlternarCreditos(true));
+        UIEstilo.Boton(col, "Salir", arribaIzq, arribaIzq, new Vector2(0f, -524f), new Vector2(360f, 64f), new Color(1f, 1f, 1f, 0.07f), UIEstilo.CremaSuave, Salir);
 
-        CrearTexto(panel,
-            "Una rotura en la red principal ha dejado secos los grifos de las terrazas altas. " +
-            "Inspecciona los túneles con el dron y equilibra las válvulas en superficie hasta abastecer " +
-            "los cinco sectores comunitarios.",
-            new Vector2(44f, -126f), new Vector2(670f, 128f), 23, new Color(0.8f, 0.85f, 0.9f), TextAnchor.UpperLeft, FontStyle.Normal);
-
-        CrearBoton(panel, "BtnIniciar", "Iniciar Misión  [Enter]",
-            new Vector2(44f, -280f), new Vector2(440f, 72f), Ambar, Color.black, IniciarMision);
-
-        CrearBoton(panel, "BtnCreditos", "Créditos",
-            new Vector2(44f, -372f), new Vector2(440f, 64f), new Color(0.14f, 0.24f, 0.30f), Color.white, () => AlternarCreditos(true));
-
-        CrearBoton(panel, "BtnSalir", "Salir",
-            new Vector2(44f, -456f), new Vector2(440f, 58f), new Color(0.22f, 0.14f, 0.14f), Color.white, Salir);
-
-        // Modal de creditos
-        var modal = CrearCaja(canvasGo.transform, "ModalCreditos", new Vector2(0.5f, 0.5f), Vector2.zero,
-            new Vector2(980f, 460f), FondoModal, new Vector2(0.5f, 0.5f));
+        var modal = UIEstilo.Panel(lienzo.transform, "ModalCreditos", centro, centro, Vector2.zero, new Vector2(820f, 460f), UIEstilo.TintaFuerte);
+        modal.GetComponent<Image>().raycastTarget = true;
         modalCreditos = modal.gameObject;
-
-        var borde = modalCreditos.AddComponent<Outline>();
-        borde.effectColor = Ambar;
-        borde.effectDistance = new Vector2(2f, -2f);
-
-        CrearTexto(modal, "CRÉDITOS",
-            new Vector2(48f, -34f), new Vector2(880f, 44f), 32, Ambar, TextAnchor.MiddleCenter, FontStyle.Bold);
-
-        CrearTexto(modal, subtituloJuego,
-            new Vector2(48f, -92f), new Vector2(880f, 40f), 24, Cian, TextAnchor.MiddleCenter, FontStyle.Normal);
-
-        string listaAutores = "";
-        for (int i = 0; i < autores.Length; i++)
-        {
-            if (string.IsNullOrWhiteSpace(autores[i])) continue;
-            listaAutores += "•  " + autores[i] + "\n";
-        }
-
-        string cuerpo = "Desarrollado por:\n\n" + listaAutores;
-
-        CrearTexto(modal, cuerpo,
-            new Vector2(64f, -160f), new Vector2(850f, 180f), 23, Color.white, TextAnchor.UpperLeft, FontStyle.Normal);
-
-        CrearBoton(modal, "BtnCerrarCreditos", "Cerrar  [Esc]",
-            new Vector2(340f, -370f), new Vector2(300f, 60f), Ambar, Color.black, () => AlternarCreditos(false));
-
+        UIEstilo.Texto(modal, "CRÉDITOS", arriba, arriba, new Vector2(0f, -38f), new Vector2(700f, 50f), 36, UIEstilo.Ambar, TextAnchor.MiddleCenter, FontStyle.Bold);
+        UIEstilo.Texto(modal, "Desarrollado por", arriba, arriba, new Vector2(0f, -102f), new Vector2(700f, 36f), 22, UIEstilo.CremaSuave, TextAnchor.MiddleCenter);
+        UIEstilo.Texto(modal, string.Join("\n", autores), arriba, arriba, new Vector2(0f, -156f), new Vector2(740f, 160f), 30, UIEstilo.Crema, TextAnchor.UpperCenter);
+        UIEstilo.Boton(modal, "Cerrar", abajo, abajo, new Vector2(0f, 38f), new Vector2(240f, 58f), UIEstilo.Ambar, UIEstilo.TintaFuerte, () => AlternarCreditos(false));
         modalCreditos.SetActive(false);
     }
 
@@ -152,60 +118,5 @@ public class MenuPrincipalUI : MonoBehaviour
 #else
         Application.Quit();
 #endif
-    }
-
-    RectTransform CrearCaja(Transform padre, string nombre, Vector2 ancla, Vector2 pos, Vector2 tam, Color color, Vector2 pivote)
-    {
-        var go = new GameObject(nombre, typeof(RectTransform), typeof(Image));
-        go.transform.SetParent(padre, false);
-        var rt = (RectTransform)go.transform;
-        rt.anchorMin = rt.anchorMax = ancla;
-        rt.pivot = pivote;
-        rt.anchoredPosition = pos;
-        rt.sizeDelta = tam;
-        go.GetComponent<Image>().color = color;
-        return rt;
-    }
-
-    Text CrearTexto(Transform padre, string contenido, Vector2 pos, Vector2 tam, int size, Color color, TextAnchor alineacion, FontStyle estilo)
-    {
-        var go = new GameObject("Texto", typeof(RectTransform), typeof(Text));
-        go.transform.SetParent(padre, false);
-        var rt = (RectTransform)go.transform;
-        rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
-        rt.pivot = new Vector2(0f, 1f);
-        rt.anchoredPosition = pos;
-        rt.sizeDelta = tam;
-
-        var t = go.GetComponent<Text>();
-        t.font = fuente;
-        t.fontSize = size;
-        t.fontStyle = estilo;
-        t.color = color;
-        t.alignment = alineacion;
-        t.text = contenido;
-        t.horizontalOverflow = HorizontalWrapMode.Wrap;
-        t.verticalOverflow = VerticalWrapMode.Overflow;
-        return t;
-    }
-
-    Button CrearBoton(Transform padre, string nombre, string etiqueta, Vector2 pos, Vector2 tam, Color fondo, Color textoColor, Action accion)
-    {
-        var rt = CrearCaja(padre, nombre, new Vector2(0f, 1f), pos, tam, fondo, new Vector2(0f, 1f));
-        var btn = rt.gameObject.AddComponent<Button>();
-        var colores = btn.colors;
-        colores.highlightedColor = Color.Lerp(fondo, Color.white, 0.22f);
-        colores.pressedColor = Color.Lerp(fondo, Color.black, 0.22f);
-        btn.colors = colores;
-        btn.onClick.AddListener(() => accion?.Invoke());
-
-        var txt = CrearTexto(rt, etiqueta, Vector2.zero, tam, 26, textoColor, TextAnchor.MiddleCenter, FontStyle.Bold);
-        var trt = txt.rectTransform;
-        trt.anchorMin = Vector2.zero;
-        trt.anchorMax = Vector2.one;
-        trt.pivot = new Vector2(0.5f, 0.5f);
-        trt.offsetMin = Vector2.zero;
-        trt.offsetMax = Vector2.zero;
-        return btn;
     }
 }
