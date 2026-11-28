@@ -1,5 +1,5 @@
 ---
-tags: [hasta-el-ultimo-barrio, mecanicas]
+tags: [the-water-is-gone, mecanicas]
 ---
 # Mecánicas y controles
 

@@ -1,5 +1,5 @@
 ---
-tags: [hasta-el-ultimo-barrio, personaje]
+tags: [the-water-is-gone, personaje]
 rol: NPC
 estado: diseño
 ---

@@ -1,7 +1,7 @@
 ---
-tags: [hasta-el-ultimo-barrio, indice]
+tags: [the-water-is-gone, indice]
 ---
-# Hasta el último barrio · Documentación
+# The water is gone · Documentación
 
 Documentación única del juego. Esta carpeta se usa como **`Docs/` en la raíz del proyecto de Unity** (al lado de `Assets/`, no dentro: así Unity no la importa ni crea `.meta`).
 

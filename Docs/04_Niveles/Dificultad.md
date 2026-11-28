@@ -1,5 +1,5 @@
 ---
-tags: [hasta-el-ultimo-barrio, dificultad]
+tags: [the-water-is-gone, dificultad]
 ---
 # Dificultad progresiva (niveles 3 al 12)
 

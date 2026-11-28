@@ -1,5 +1,5 @@
 ---
-tags: [hasta-el-ultimo-barrio, obstaculos]
+tags: [the-water-is-gone, obstaculos]
 ---
 # Obstáculos y peligros (catálogo)
 

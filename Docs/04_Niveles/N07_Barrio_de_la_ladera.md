@@ -1,5 +1,5 @@
 ---
-tags: [hasta-el-ultimo-barrio, nivel]
+tags: [the-water-is-gone, nivel]
 nivel: 7
 escena: LVL_07_BarrioLadera
 estado: diseño

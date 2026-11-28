@@ -1,5 +1,5 @@
 ---
-tags: [hasta-el-ultimo-barrio, nivel]
+tags: [the-water-is-gone, nivel]
 nivel: 8
 escena: LVL_08_Refugio
 estado: diseño

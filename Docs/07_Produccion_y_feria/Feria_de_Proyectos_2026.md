@@ -1,5 +1,5 @@
 ---
-tags: [hasta-el-ultimo-barrio, feria, categoria-ii]
+tags: [the-water-is-gone, feria, categoria-ii]
 ---
 # Feria de Proyectos 2026 · Plan (Categoría II)
 

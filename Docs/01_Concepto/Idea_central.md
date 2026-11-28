@@ -1,8 +1,8 @@
-# Hasta el último barrio
+# The water is gone
 
 ## Propuesta de videojuego
 
-_Hasta el último barrio_ es un videojuego de aventura y resolución de problemas ambientado en un pueblo andino ficticio. Una tubería principal se rompe y deja sin agua a varios sectores, aunque la fuente de la plaza baja sigue funcionando. La misión es **restablecer el suministro en tres barrios, un centro de salud y un refugio comunitario**.
+_The water is gone_ es un videojuego de aventura y resolución de problemas ambientado en un pueblo andino ficticio. Una tubería principal se rompe y deja sin agua a varios sectores, aunque la fuente de la plaza baja sigue funcionando. La misión es **restablecer el suministro en tres barrios, un centro de salud y un refugio comunitario**.
 
 Durante los dos primeros niveles, el jugador pilota un dron de inspección por los túneles de la red en **vista lateral 2.5D**. A partir del nivel 3, toma el control de una **vizcacha andina antropomorfa**, técnica de mantenimiento, y recorre el pueblo a pie en **tercera persona 3D, con la cámara cerca, detrás del personaje y ligeramente elevada**.
 

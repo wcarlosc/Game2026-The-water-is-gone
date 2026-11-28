@@ -1,5 +1,5 @@
 ---
-tags: [hasta-el-ultimo-barrio, sistemas]
+tags: [the-water-is-gone, sistemas]
 ---
 # Red de agua, energía y puntaje
 

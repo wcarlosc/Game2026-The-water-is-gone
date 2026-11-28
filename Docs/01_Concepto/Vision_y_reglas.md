@@ -1,5 +1,5 @@
 ---
-tags: [hasta-el-ultimo-barrio, concepto]
+tags: [the-water-is-gone, concepto]
 estado: diseño
 ---
 # Visión y reglas de diseño

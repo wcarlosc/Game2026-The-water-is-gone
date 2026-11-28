@@ -1,5 +1,5 @@
 ---
-tags: [hasta-el-ultimo-barrio, arte]
+tags: [the-water-is-gone, arte]
 ---
 # Estilo visual y paleta
 
