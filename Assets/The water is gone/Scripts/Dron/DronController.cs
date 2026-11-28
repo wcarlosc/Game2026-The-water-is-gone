@@ -19,12 +19,15 @@ public class DronController : MonoBehaviour
     public float consumoPosado = 0.05f;
     public float umbralPocoCombustible = 3f;
 
+<<<<<<< HEAD:Assets/The water is gone/Scripts/Dron/DronController.cs
     [Header("Aterrizaje")]
     [Tooltip("Velocidad vertical máxima (bajando) para posarse sin que cuente como choque.")]
     public float velocidadAterrizaje = 4.5f;
     [Tooltip("Tiempo tras un impulso en el que no se vuelve a posar, para poder despegar.")]
     public float tiempoDespegue = 0.25f;
 
+=======
+>>>>>>> origin/main:Assets/_HastaElUltimoBarrio/Scripts/Dron/DronController.cs
     [Header("Referencias")]
     public Transform visual;
     public Animation animacion;
@@ -75,6 +78,8 @@ public class DronController : MonoBehaviour
 
     void Update()
     {
+        if (MisionTutorialUI.JuegoBloqueadoPorTutorial) return;
+
         var lm = LevelManager.Instancia;
         bool activo = lm == null || !lm.Terminado;
         if (invulnerable > 0f) invulnerable -= Time.deltaTime;
@@ -97,9 +102,9 @@ public class DronController : MonoBehaviour
 
         if (kb != null)
         {
-            pulso |= kb.wKey.wasPressedThisFrame || kb.aKey.wasPressedThisFrame || kb.sKey.wasPressedThisFrame || kb.dKey.wasPressedThisFrame;
+            pulso |= kb.wKey.wasPressedThisFrame || kb.aKey.wasPressedThisFrame || kb.sKey.wasPressedThisFrame || kb.dKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame;
             pulso |= kb.upArrowKey.wasPressedThisFrame || kb.leftArrowKey.wasPressedThisFrame || kb.downArrowKey.wasPressedThisFrame || kb.rightArrowKey.wasPressedThisFrame;
-            if (kb.wKey.isPressed || kb.upArrowKey.isPressed) dir.y += 1f;
+            if (kb.wKey.isPressed || kb.upArrowKey.isPressed || kb.spaceKey.isPressed) dir.y += 1f;
             if (kb.sKey.isPressed || kb.downArrowKey.isPressed) dir.y -= 1f;
             if (kb.dKey.isPressed || kb.rightArrowKey.isPressed) dir.x += 1f;
             if (kb.aKey.isPressed || kb.leftArrowKey.isPressed) dir.x -= 1f;
@@ -127,6 +132,7 @@ public class DronController : MonoBehaviour
         }
         posado = false;
         rb.AddForce(f, ForceMode.Impulse);
+        AudioManager.Instancia.SonarPropulsor();
         if (Mathf.Abs(dir.x) > 0.01f) mirarX = Mathf.Sign(dir.x);
         if (animacion != null && animacion["Impulse"] != null)
         {
@@ -169,15 +175,15 @@ public class DronController : MonoBehaviour
     }
 
     // ---------------- Colisiones ----------------
-    void OnCollisionEnter(Collision c) { Evaluar(c, true); }
-    void OnCollisionStay(Collision c) { Evaluar(c, false); }
+    void OnCollisionEnter(Collision c) { Evaluar(c); }
+    void OnCollisionStay(Collision c) { Evaluar(c); }
 
     void OnCollisionExit(Collision c)
     {
         if (c.gameObject.layer == capaSeguro) posado = false;
     }
 
-    void Evaluar(Collision c, bool entrada)
+    void Evaluar(Collision c)
     {
         if (reapareciendo) return;
         int capa = c.gameObject.layer;
@@ -188,6 +194,7 @@ public class DronController : MonoBehaviour
             return;
         }
 
+<<<<<<< HEAD:Assets/The water is gone/Scripts/Dron/DronController.cs
         if (capa == capaSeguro && !posado && despegando <= 0f)
         {
             bool desdeArriba = false;
@@ -199,7 +206,25 @@ public class DronController : MonoBehaviour
             float vel = entrada ? Mathf.Abs(c.relativeVelocity.y) : Mathf.Max(0f, -rb.linearVelocity.y);
             if (vel <= velocidadAterrizaje) Posar(c.collider);
             else if (entrada) Chocar(); // llegó demasiado rápido
+=======
+        // Caer sobre una plataforma segura siempre la cuenta como checkpoint, sin importar la velocidad.
+        if (capa == capaSeguro && !posado && LlegaDesdeArriba(c))
+            Posar(c.collider);
+    }
+
+    // Desde arriba = alguna normal de contacto apunta hacia arriba, o el contacto está en la cara
+    // superior de la plataforma (al caer sobre el borde, la base redonda de la cápsula da normales
+    // diagonales que antes no contaban, y el dron resbalaba hasta el piso de Peligro).
+    bool LlegaDesdeArriba(Collision c)
+    {
+        float tope = c.collider.bounds.max.y;
+        for (int i = 0; i < c.contactCount; i++)
+        {
+            var p = c.GetContact(i);
+            if (p.normal.y > 0.5f || p.point.y >= tope - 0.05f) return true;
+>>>>>>> origin/main:Assets/_HastaElUltimoBarrio/Scripts/Dron/DronController.cs
         }
+        return false;
     }
 
     void Posar(Collider plataforma)
@@ -217,10 +242,11 @@ public class DronController : MonoBehaviour
     {
         if (invulnerable > 0f || reapareciendo) return;
         invulnerable = 1f;
+        AudioManager.Instancia.SonarChoque();
         if (sacudida != null) sacudida.GenerateImpulse();
         if (animacion != null && animacion["Crash"] != null) { animacion.Stop("Crash"); animacion.Play("Crash"); }
 
-        bool sigue = LevelManager.Instancia == null || LevelManager.Instancia.RegistrarChoque();
+        bool sigue = LevelManager.Instancia == null || LevelManager.Instancia.RegistrarChoque(transform.position);
         StartCoroutine(Reaparecer(sigue));
     }
 
