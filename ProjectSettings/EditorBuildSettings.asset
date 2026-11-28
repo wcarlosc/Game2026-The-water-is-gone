@@ -6,10 +6,10 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/_HastaElUltimoBarrio/Scenes/Niveles/LVL_01_GaleriaCaptacion.unity
+    path: Assets/The water is gone/Scenes/Niveles/LVL_01_GaleriaCaptacion.unity
     guid: a50e4873db4cc59499db75708a92fc6c
   - enabled: 1
-    path: Assets/_HastaElUltimoBarrio/Scenes/Niveles/LVL_02_TunelPresion.unity
+    path: Assets/The water is gone/Scenes/Niveles/LVL_02_TunelPresion.unity
     guid: 2d275c5926e93cb4a860382d6a517861
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
