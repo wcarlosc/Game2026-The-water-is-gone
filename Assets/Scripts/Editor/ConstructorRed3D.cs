@@ -9,12 +9,12 @@ using UnityEngine.Rendering;
 // usando prefabs reales de Kit_Pueblo, sin tocar EditorBuildSettings ni las escenas 2.5D de main.
 public static class ConstructorRed3D
 {
-    const string R = "Assets/The water is gone/";
+    const string R = "Assets/";
     const string KIT = R + "Prefabs/Kit_Pueblo/";
 
     static int capaJugador, capaSeguro, capaPeligro, capaRecolectable, capaInteractuable;
 
-    [MenuItem("Tools/Hasta el último barrio/Construir menú y niveles 7-9 (Red 3D)")]
+    [MenuItem("Tools/The water is gone/Construir menú y niveles 7-9 (Red 3D)")]
     public static void ConstruirRed3DCompletaInteractivo()
     {
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
@@ -27,7 +27,7 @@ public static class ConstructorRed3D
         EjecutarConstruccionCompleta();
     }
 
-    [MenuItem("Tools/Hasta el último barrio/Construir menú y nivel 7 (Red 3D)")]
+    [MenuItem("Tools/The water is gone/Construir menú y nivel 7 (Red 3D)")]
     public static void ConstruirMenuYNivel7Interactivo()
     {
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;

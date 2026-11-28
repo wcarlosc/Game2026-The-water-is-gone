@@ -528,7 +528,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MenuPrincipalUI
   escenaIniciarMision: LVL_01_GaleriaCaptacion
   tituloAcademico: "Modelado de Redes de Distribuci\xF3n H\xEDdrica mediante Grafos y Optimizaci\xF3n de Equidad en un Videojuego Serio para la Sensibilizaci\xF3n Socioambiental en Arequipa"
-  subtituloJuego: "HASTA EL \xDALTIMO BARRIO"
+  subtituloJuego: THE WATER IS GONE
   asignatura: "Introducci\xF3n al Desarrollo de Software de Entretenimiento (IDSE) \u2014 Semestre 2026-B"
   docenteAsesor: "M. Sc. Ing. Giovanni Cabrera M\xE1laga"
   autores:

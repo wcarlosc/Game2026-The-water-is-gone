@@ -13,7 +13,7 @@ Documentación única del juego. Esta carpeta se usa como **`Docs/` en la raíz 
 | Niveles | 12 → 1-2 en 2.5D (dron) · 3-12 en 3D (vizcacha) |
 | Duración estimada | unos 48 min del 3 al 12, más los túneles |
 | Plataforma | Windows 64 bits, 1920×1080 a 60 FPS |
-| Carpeta del juego | `Assets/The water is gone/` |
+| Carpeta del juego | `Assets/` |
 
 ## Estado (28/11/2026)
 

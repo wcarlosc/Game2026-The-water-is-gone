@@ -21,7 +21,7 @@ public class MenuPrincipalUI : MonoBehaviour
     [Header("Creditos")]
     public string tituloAcademico =
         "Modelado de Redes de Distribución Hídrica mediante Grafos y Optimización de Equidad en un Videojuego Serio para la Sensibilización Socioambiental en Arequipa";
-    public string subtituloJuego = "HASTA EL ÚLTIMO BARRIO";
+    public string subtituloJuego = "THE WATER IS GONE";
     public string asignatura = "Introducción al Desarrollo de Software de Entretenimiento (IDSE) — Semestre 2026-B";
     public string docenteAsesor = "M. Sc. Ing. Giovanni Cabrera Málaga";
     public string[] autores =

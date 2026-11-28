@@ -24,7 +24,7 @@ Cómo construir lo que falta. Lo que ya existe está en [Scripts actuales](Scrip
 ## Carpetas nuevas
 
 ```
-Assets/The water is gone/
+Assets/
   Scripts/
     Vizcacha/    IllariController, IllariEstados, Interactor, Portador, Linterna, PulsoDiagnostico
     RedAgua/     RedAgua, NodoRed, TramoRed, FrenteAgua, PuntoServicio, ValvulaBase, ValvulaSimple,

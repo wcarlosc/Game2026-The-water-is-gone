@@ -116,8 +116,8 @@ InitTestScene*.unity*
 # --- Reglas propias del proyecto ---
 
 # Tests (no se versionan)
-/Assets/The water is gone/Tests/
-/Assets/The water is gone/Tests.meta
+/Assets/Tests/
+/Assets/Tests.meta
 
 # Capturas de pantalla del editor
 /[Aa]ssets/[Ss]creenshots/

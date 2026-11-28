@@ -4,7 +4,7 @@ estado: implementado
 ---
 # Scripts y sistemas (código actual)
 
-Lo que **ya existe** en `Assets/The water is gone/Scripts`. Implementa [Reglas de juego](../05_Sistemas/Reglas_de_juego.md) para los niveles 1-2 y el prototipo de la vizcacha. Los valores se cambian en el Inspector. Lo que falta: [Niveles 3-12 · Implementación](N03-N12_Implementacion.md).
+Lo que **ya existe** en `Assets/Scripts`. Implementa [Reglas de juego](../05_Sistemas/Reglas_de_juego.md) para los niveles 1-2 y el prototipo de la vizcacha. Los valores se cambian en el Inspector. Lo que falta: [Niveles 3-12 · Implementación](N03-N12_Implementacion.md).
 
 ## `GameManager` (Core)
 
@@ -57,7 +57,7 @@ Uno por escena, en `Sistemas/LevelManager`.
 
 ## `ConstructorTuneles` (Editor)
 
-- Menú **Tools > Hasta el último barrio > Construir túneles (niveles 1 y 2)**.
+- Menú **Tools > The water is gone > Construir túneles (niveles 1 y 2)**.
 - Crea los prefabs del túnel (y las piezas de `Kit_Tunel/Piezas` que falten) y **regenera las dos escenas desde cero** con los perfiles de piso y techo, obstáculos, baterías, luces y cámara definidos en el código.
 
 > [!WARNING]

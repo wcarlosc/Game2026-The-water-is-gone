@@ -7,10 +7,10 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
 // Construye LVL_01 y LVL_02 (túneles 2.5D) con los prefabs de Assets/Prefabs.
-// Menú: Tools > Hasta el último barrio > Construir túneles
+// Menú: Tools > The water is gone > Construir túneles
 public static class ConstructorTuneles
 {
-    const string R = "Assets/The water is gone/";
+    const string R = "Assets/";
     const string KIT = R + "Prefabs/Kit_Pueblo/";
     const float ANCHO = 2f;          // ancho de columna del perfil
 
@@ -20,7 +20,7 @@ public static class ConstructorTuneles
     static Transform tSuelo, tTecho, tFondo, tObst, tPlat, tBat, tLuces;
 
     // ------------------------------------------------------------------ menú
-    [MenuItem("Tools/Hasta el último barrio/Construir túneles (niveles 1 y 2)")]
+    [MenuItem("Tools/The water is gone/Construir túneles (niveles 1 y 2)")]
     public static void ConstruirAmbos()
     {
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
