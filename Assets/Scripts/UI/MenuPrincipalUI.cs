@@ -6,7 +6,7 @@ using UnityEngine.UI;
 using UnityEditor;
 #endif
 
-// Menu principal construido por codigo: titulo institucional, guion corto,
+// Menu principal construido por codigo: titulo, guion corto,
 // inicio de mision, ventana modal de creditos y salida segura.
 public class MenuPrincipalUI : MonoBehaviour
 {
@@ -19,15 +19,12 @@ public class MenuPrincipalUI : MonoBehaviour
     public string escenaIniciarMision = "LVL_01_GaleriaCaptacion";
 
     [Header("Creditos")]
-    public string tituloAcademico =
-        "Modelado de Redes de Distribución Hídrica mediante Grafos y Optimización de Equidad en un Videojuego Serio para la Sensibilización Socioambiental en Arequipa";
     public string subtituloJuego = "THE WATER IS GONE";
-    public string asignatura = "Introducción al Desarrollo de Software de Entretenimiento (IDSE) — Semestre 2026-B";
-    public string docenteAsesor = "M. Sc. Ing. Giovanni Cabrera Málaga";
     public string[] autores =
     {
         "Carlos Ccamaqque, Wilson Freddy",
-        "Choquehuanca Bedoya, Brayan Denilson"
+        "Choquehuanca Bedoya, Brayan Denilson",
+        "Aragon Carpio, Fredy Jose"
     };
 
     Font fuente;
@@ -77,46 +74,40 @@ public class MenuPrincipalUI : MonoBehaviour
 
         // Tarjeta lateral izquierda para dejar visible la vinyeta 3D del lavadero andino.
         var panel = CrearCaja(canvasGo.transform, "PanelMenu", new Vector2(0f, 0.5f), new Vector2(70f, 0f),
-            new Vector2(760f, 760f), FondoPanel, new Vector2(0f, 0.5f));
-
-        CrearTexto(panel, "UNSA · EPIS · FERIA DE PROYECTOS 2026 (CATEGORÍA II)",
-            new Vector2(44f, -38f), new Vector2(670f, 34f), 20, Cian, TextAnchor.MiddleLeft, FontStyle.Bold);
+            new Vector2(760f, 580f), FondoPanel, new Vector2(0f, 0.5f));
 
         CrearTexto(panel, subtituloJuego,
-            new Vector2(44f, -82f), new Vector2(670f, 68f), 50, Ambar, TextAnchor.MiddleLeft, FontStyle.Bold);
-
-        CrearTexto(panel, tituloAcademico,
-            new Vector2(44f, -158f), new Vector2(670f, 110f), 22, new Color(0.92f, 0.95f, 0.98f), TextAnchor.UpperLeft, FontStyle.Normal);
+            new Vector2(44f, -40f), new Vector2(670f, 68f), 50, Ambar, TextAnchor.MiddleLeft, FontStyle.Bold);
 
         CrearTexto(panel,
             "Una rotura en la red principal ha dejado secos los grifos de las terrazas altas. " +
             "Inspecciona los túneles con el dron y equilibra las válvulas en superficie hasta abastecer " +
             "los cinco sectores comunitarios.",
-            new Vector2(44f, -288f), new Vector2(670f, 128f), 23, new Color(0.8f, 0.85f, 0.9f), TextAnchor.UpperLeft, FontStyle.Normal);
+            new Vector2(44f, -126f), new Vector2(670f, 128f), 23, new Color(0.8f, 0.85f, 0.9f), TextAnchor.UpperLeft, FontStyle.Normal);
 
         CrearBoton(panel, "BtnIniciar", "Iniciar Misión  [Enter]",
-            new Vector2(44f, -450f), new Vector2(440f, 72f), Ambar, Color.black, IniciarMision);
+            new Vector2(44f, -280f), new Vector2(440f, 72f), Ambar, Color.black, IniciarMision);
 
-        CrearBoton(panel, "BtnCreditos", "Créditos del Equipo",
-            new Vector2(44f, -542f), new Vector2(440f, 64f), new Color(0.14f, 0.24f, 0.30f), Color.white, () => AlternarCreditos(true));
+        CrearBoton(panel, "BtnCreditos", "Créditos",
+            new Vector2(44f, -372f), new Vector2(440f, 64f), new Color(0.14f, 0.24f, 0.30f), Color.white, () => AlternarCreditos(true));
 
         CrearBoton(panel, "BtnSalir", "Salir",
-            new Vector2(44f, -626f), new Vector2(440f, 58f), new Color(0.22f, 0.14f, 0.14f), Color.white, Salir);
+            new Vector2(44f, -456f), new Vector2(440f, 58f), new Color(0.22f, 0.14f, 0.14f), Color.white, Salir);
 
         // Modal de creditos
         var modal = CrearCaja(canvasGo.transform, "ModalCreditos", new Vector2(0.5f, 0.5f), Vector2.zero,
-            new Vector2(980f, 620f), FondoModal, new Vector2(0.5f, 0.5f));
+            new Vector2(980f, 460f), FondoModal, new Vector2(0.5f, 0.5f));
         modalCreditos = modal.gameObject;
 
         var borde = modalCreditos.AddComponent<Outline>();
         borde.effectColor = Ambar;
         borde.effectDistance = new Vector2(2f, -2f);
 
-        CrearTexto(modal, "CRÉDITOS Y AUTORÍA",
+        CrearTexto(modal, "CRÉDITOS",
             new Vector2(48f, -34f), new Vector2(880f, 44f), 32, Ambar, TextAnchor.MiddleCenter, FontStyle.Bold);
 
-        CrearTexto(modal, subtituloJuego + "\n" + tituloAcademico,
-            new Vector2(48f, -92f), new Vector2(880f, 92f), 21, Cian, TextAnchor.MiddleCenter, FontStyle.Normal);
+        CrearTexto(modal, subtituloJuego,
+            new Vector2(48f, -92f), new Vector2(880f, 40f), 24, Cian, TextAnchor.MiddleCenter, FontStyle.Normal);
 
         string listaAutores = "";
         for (int i = 0; i < autores.Length; i++)
@@ -125,18 +116,13 @@ public class MenuPrincipalUI : MonoBehaviour
             listaAutores += "•  " + autores[i] + "\n";
         }
 
-        string cuerpo =
-            "Universidad Nacional de San Agustín de Arequipa (UNSA)\n" +
-            "Escuela Profesional de Ingeniería de Sistemas (EPIS)\n\n" +
-            "Asignatura: " + asignatura + "\n" +
-            "Docente Asesor: " + docenteAsesor + "\n\n" +
-            "Autores:\n" + listaAutores;
+        string cuerpo = "Desarrollado por:\n\n" + listaAutores;
 
         CrearTexto(modal, cuerpo,
-            new Vector2(64f, -198f), new Vector2(850f, 300f), 23, Color.white, TextAnchor.UpperLeft, FontStyle.Normal);
+            new Vector2(64f, -160f), new Vector2(850f, 180f), 23, Color.white, TextAnchor.UpperLeft, FontStyle.Normal);
 
         CrearBoton(modal, "BtnCerrarCreditos", "Cerrar  [Esc]",
-            new Vector2(340f, -524f), new Vector2(300f, 60f), Ambar, Color.black, () => AlternarCreditos(false));
+            new Vector2(340f, -370f), new Vector2(300f, 60f), Ambar, Color.black, () => AlternarCreditos(false));
 
         modalCreditos.SetActive(false);
     }
