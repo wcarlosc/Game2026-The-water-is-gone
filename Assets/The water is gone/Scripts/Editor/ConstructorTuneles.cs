@@ -277,14 +277,16 @@ public static class ConstructorTuneles
 
     // ------------------------------------------------------------------ piezas del túnel
     // Bloques y obstáculos salen de prefabs propios en Kit_Tunel/Piezas (variantes del Kit_Pueblo)
-    // que ya traen su BoxCollider y la layer "Peligro". Para cambiar la colisión de una pieza,
+    // que ya traen su collider y la layer "Peligro". Para cambiar la colisión de una pieza,
     // edita su prefab y se actualiza en todos los niveles. Si el prefab no existe, se crea aquí.
+    //   - bloques (plataforma_*): BoxCollider, porque ya son cubos.
+    //   - obstáculos: MeshCollider convexo (envuelve la forma real).
     const string PIEZAS = R + "Prefabs/Kit_Tunel/Piezas/";
 
     static GameObject Pieza(string ruta, Vector3 pos, Vector3 euler, Vector3 escala, Transform padre,
-                            Dictionary<string, Material> mats = null, float reduccion = 0.88f, bool colision = true)
+                            Dictionary<string, Material> mats = null, bool colision = true)
     {
-        var pf = PrefabPieza(ruta, mats, reduccion, colision);
+        var pf = PrefabPieza(ruta, mats, colision);
         if (pf == null) return null;
         var go = (GameObject)PrefabUtility.InstantiatePrefab(pf, padre);
         go.name = pf.name.Substring(3);
@@ -294,7 +296,7 @@ public static class ConstructorTuneles
         return go;
     }
 
-    static GameObject PrefabPieza(string ruta, Dictionary<string, Material> mats, float reduccion, bool colision)
+    static GameObject PrefabPieza(string ruta, Dictionary<string, Material> mats, bool colision)
     {
         var kit = CargarKit(ruta);
         if (kit == null) return null;
@@ -314,9 +316,14 @@ public static class ConstructorTuneles
         if (cambio) inst.GetComponent<MeshRenderer>().sharedMaterials = ms;
         if (colision)
         {
-            var bc = inst.AddComponent<BoxCollider>();
-            var s = bc.size;
-            bc.size = new Vector3(s.x * reduccion, s.y * reduccion, s.z);
+            if (nombre.StartsWith("plataforma_"))
+                inst.AddComponent<BoxCollider>();
+            else
+            {
+                var mc = inst.AddComponent<MeshCollider>();
+                mc.sharedMesh = inst.GetComponent<MeshFilter>().sharedMesh;
+                mc.convex = true;
+            }
             inst.layer = capaPeligro;
         }
         var pf = PrefabUtility.SaveAsPrefabAsset(inst, path);
@@ -355,16 +362,16 @@ public static class ConstructorTuneles
             float x = i * ANCHO + 1f;
             // Piso: bloques de 2 m apilados hacia abajo desde la superficie
             for (float top = suelo[i]; top > -4f; top -= 2f)
-                Pieza("Escaleras_y_plataformas/plataforma_2n", new Vector3(x, top - 2f, 2f), Vector3.zero, new Vector3(1f, 1f, 3f), tSuelo, mats, 1f);
+                Pieza("Escaleras_y_plataformas/plataforma_2n", new Vector3(x, top - 2f, 2f), Vector3.zero, new Vector3(1f, 1f, 3f), tSuelo, mats);
             // Techo: bloques hacia arriba desde la cara inferior
             for (float baseY = techo[i]; baseY < topeVisual[i]; baseY += 2f)
-                Pieza("Escaleras_y_plataformas/plataforma_2n", new Vector3(x, baseY, 2f), Vector3.zero, new Vector3(1f, 1f, 3f), tTecho, mats, 1f);
+                Pieza("Escaleras_y_plataformas/plataforma_2n", new Vector3(x, baseY, 2f), Vector3.zero, new Vector3(1f, 1f, 3f), tTecho, mats);
         }
         // Muros de inicio y fin (también con collider propio)
         for (float y = -4f; y < 12f; y += 2f)
         {
-            Pieza("Escaleras_y_plataformas/plataforma_2n", new Vector3(-1f, y, 2f), Vector3.zero, new Vector3(1f, 1f, 3f), tSuelo, mats, 1f);
-            Pieza("Escaleras_y_plataformas/plataforma_2n", new Vector3(n * ANCHO + 1f, y, 2f), Vector3.zero, new Vector3(1f, 1f, 3f), tSuelo, mats, 1f);
+            Pieza("Escaleras_y_plataformas/plataforma_2n", new Vector3(-1f, y, 2f), Vector3.zero, new Vector3(1f, 1f, 3f), tSuelo, mats);
+            Pieza("Escaleras_y_plataformas/plataforma_2n", new Vector3(n * ANCHO + 1f, y, 2f), Vector3.zero, new Vector3(1f, 1f, 3f), tSuelo, mats);
         }
     }
 
@@ -510,7 +517,7 @@ public static class ConstructorTuneles
     static GameObject ObstaculoConBase(string ruta, float x, float ySuelo, int alturaBase, Vector3 euler, Vector3 escala)
     {
         string bloque = alturaBase >= 2 ? "Escaleras_y_plataformas/plataforma_2n" : "Escaleras_y_plataformas/plataforma_1n";
-        Pieza(bloque, new Vector3(x, ySuelo, 0f), Vector3.zero, Vector3.one, tObst, matsBloques, 1f);
+        Pieza(bloque, new Vector3(x, ySuelo, 0f), Vector3.zero, Vector3.one, tObst, matsBloques);
         return Obstaculo(ruta, new Vector3(x, ySuelo + alturaBase, 0f), euler, escala);
     }
 
@@ -527,7 +534,7 @@ public static class ConstructorTuneles
 
     static void TuboColgante(float x, float yTecho, float escala, float rotY = 0f)
     {
-        Pieza("Ruinas_e_industria/tubo_colgante", new Vector3(x, yTecho - 2.38f * escala, 0f), new Vector3(0f, rotY, 0f), Vector3.one * escala, tObst, null, 0.8f);
+        Pieza("Ruinas_e_industria/tubo_colgante", new Vector3(x, yTecho - 2.38f * escala, 0f), new Vector3(0f, rotY, 0f), Vector3.one * escala, tObst);
     }
 
     static void Plataforma(float x, float y) { PonerPrefab("Kit_Tunel/PF_PlataformaSegura", new Vector3(x, y, 0f), tPlat); }
@@ -780,7 +787,7 @@ public static class ConstructorTuneles
         ObstaculoConBase("Ruinas_e_industria/carcasa_rota", 44f, 0.5f, 1, Vector3.zero, Vector3.one * 2.4f);
         RejillaColgante(48.5f, 6f, 25f);
         ObstaculoConBase("Ruinas_e_industria/tubo_roto_base", 54f, 1f, 1, new Vector3(0, 180, 0), Vector3.one * 2.4f);
-        Pieza("Ruinas_e_industria/chapa_colgante", new Vector3(58.5f, 7f - 2.4f * 1.9f, 0f), Vector3.zero, Vector3.one * 1.9f, tObst, null, 0.85f);
+        Pieza("Ruinas_e_industria/chapa_colgante", new Vector3(58.5f, 7f - 2.4f * 1.9f, 0f), Vector3.zero, Vector3.one * 1.9f, tObst);
         ObstaculoConBase("Equipos/bomba_agua", 62.5f, 1f, 2, new Vector3(0, 180, 0), Vector3.one * 2.4f);
         TuboColgante(66.5f, 7f, 2.2f, -30f);
         Obstaculo("Equipos/bomba_agua", new Vector3(79f, 2.5f, 0f), Vector3.zero, Vector3.one * 2.2f);
