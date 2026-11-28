@@ -288,12 +288,7 @@ MonoBehaviour:
   consumoVuelo: 0.25
   consumoPosado: 0.05
   umbralPocoCombustible: 3
-<<<<<<< HEAD:Assets/The water is gone/Prefabs/Personajes/PF_Dron.prefab
-  velocidadAterrizaje: 4.5
   tiempoDespegue: 0.25
-=======
-  velocidadAterrizaje: 3
->>>>>>> origin/main:Assets/_HastaElUltimoBarrio/Prefabs/Personajes/PF_Dron.prefab
   visual: {fileID: 6880723056591498718}
   animacion: {fileID: 3613696010688434975}
   sacudida: {fileID: 3777606922160318533}

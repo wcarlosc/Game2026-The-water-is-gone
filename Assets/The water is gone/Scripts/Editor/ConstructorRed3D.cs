@@ -9,7 +9,7 @@ using UnityEngine.Rendering;
 // usando prefabs reales de Kit_Pueblo, sin tocar EditorBuildSettings ni las escenas 2.5D de main.
 public static class ConstructorRed3D
 {
-    const string R = "Assets/_HastaElUltimoBarrio/";
+    const string R = "Assets/The water is gone/";
     const string KIT = R + "Prefabs/Kit_Pueblo/";
 
     static int capaJugador, capaSeguro, capaPeligro, capaRecolectable, capaInteractuable;
