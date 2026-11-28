@@ -288,7 +288,8 @@ MonoBehaviour:
   consumoVuelo: 0.25
   consumoPosado: 0.05
   umbralPocoCombustible: 3
-  velocidadAterrizaje: 3
+  velocidadAterrizaje: 4.5
+  tiempoDespegue: 0.25
   visual: {fileID: 6880723056591498718}
   animacion: {fileID: 3613696010688434975}
   sacudida: {fileID: 3777606922160318533}

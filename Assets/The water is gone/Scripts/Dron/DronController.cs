@@ -20,8 +20,10 @@ public class DronController : MonoBehaviour
     public float umbralPocoCombustible = 3f;
 
     [Header("Aterrizaje")]
-    [Tooltip("Velocidad máxima para posarse sin que cuente como choque.")]
-    public float velocidadAterrizaje = 3f;
+    [Tooltip("Velocidad vertical máxima (bajando) para posarse sin que cuente como choque.")]
+    public float velocidadAterrizaje = 4.5f;
+    [Tooltip("Tiempo tras un impulso en el que no se vuelve a posar, para poder despegar.")]
+    public float tiempoDespegue = 0.25f;
 
     [Header("Referencias")]
     public Transform visual;
@@ -34,6 +36,7 @@ public class DronController : MonoBehaviour
     bool posado;
     bool reapareciendo;
     float invulnerable;
+    float despegando;
     float mirarX = 1f;
     bool animPocoCombustible;
 
@@ -75,6 +78,7 @@ public class DronController : MonoBehaviour
         var lm = LevelManager.Instancia;
         bool activo = lm == null || !lm.Terminado;
         if (invulnerable > 0f) invulnerable -= Time.deltaTime;
+        if (despegando > 0f) despegando -= Time.deltaTime;
 
         if (activo && !reapareciendo) LeerImpulso();
 
@@ -116,7 +120,11 @@ public class DronController : MonoBehaviour
         if (posado && dir.y < 0f && Mathf.Approximately(dir.x, 0f)) return;
 
         Vector3 f = new Vector3(dir.x, dir.y, 0f).normalized * fuerzaImpulso;
-        if (posado && f.y < 0.5f) f.y = 0.5f; // despegue mínimo para no arrastrarse por la plataforma
+        if (posado)
+        {
+            if (f.y < 0.5f) f.y = 0.5f; // despegue mínimo para no arrastrarse por la plataforma
+            despegando = tiempoDespegue; // sin esto, OnCollisionStay lo vuelve a posar y anula el impulso
+        }
         posado = false;
         rb.AddForce(f, ForceMode.Impulse);
         if (Mathf.Abs(dir.x) > 0.01f) mirarX = Mathf.Sign(dir.x);
@@ -180,14 +188,15 @@ public class DronController : MonoBehaviour
             return;
         }
 
-        if (capa == capaSeguro && !posado)
+        if (capa == capaSeguro && !posado && despegando <= 0f)
         {
             bool desdeArriba = false;
             for (int i = 0; i < c.contactCount; i++)
                 if (c.GetContact(i).normal.y > 0.6f) { desdeArriba = true; break; }
             if (!desdeArriba) return;
 
-            float vel = entrada ? c.relativeVelocity.magnitude : rb.linearVelocity.magnitude;
+            // Solo cuenta la velocidad de bajada: deslizarse de lado sobre la plataforma no es un choque.
+            float vel = entrada ? Mathf.Abs(c.relativeVelocity.y) : Mathf.Max(0f, -rb.linearVelocity.y);
             if (vel <= velocidadAterrizaje) Posar(c.collider);
             else if (entrada) Chocar(); // llegó demasiado rápido
         }
