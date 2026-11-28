@@ -96,8 +96,8 @@ public static class CargadorEscenasSeguro
         string limpio = Path.GetFileNameWithoutExtension(nombreORuta);
         string[] candidatas =
         {
-            $"Assets/_HastaElUltimoBarrio/Scenes/{limpio}.unity",
-            $"Assets/_HastaElUltimoBarrio/Scenes/Niveles/{limpio}.unity",
+            $"Assets/The water is gone/Scenes/{limpio}.unity",
+            $"Assets/The water is gone/Scenes/Niveles/{limpio}.unity",
             $"Assets/Scenes/{limpio}.unity"
         };
 
@@ -106,7 +106,7 @@ public static class CargadorEscenasSeguro
             if (File.Exists(c)) return c;
         }
 
-        string[] guids = AssetDatabase.FindAssets(limpio + " t:Scene", new[] { "Assets/_HastaElUltimoBarrio/Scenes" });
+        string[] guids = AssetDatabase.FindAssets(limpio + " t:Scene", new[] { "Assets/The water is gone/Scenes" });
         foreach (string g in guids)
         {
             string ruta = AssetDatabase.GUIDToAssetPath(g);

@@ -9,16 +9,16 @@ public static class RegistroEscenasBuild
 {
     public static readonly string[] RutasDiezEscenas =
     {
-        "Assets/_HastaElUltimoBarrio/Scenes/MenuPrincipal.unity",
-        "Assets/_HastaElUltimoBarrio/Scenes/Niveles/LVL_01_GaleriaCaptacion.unity",
-        "Assets/_HastaElUltimoBarrio/Scenes/Niveles/LVL_02_TunelPresion.unity",
-        "Assets/_HastaElUltimoBarrio/Scenes/Niveles/LVL_03_SifonMercado.unity",
-        "Assets/_HastaElUltimoBarrio/Scenes/Niveles/LVL_04_ConductoSalud.unity",
-        "Assets/_HastaElUltimoBarrio/Scenes/Niveles/LVL_05_ImpulsionLadera.unity",
-        "Assets/_HastaElUltimoBarrio/Scenes/Niveles/LVL_06_CamaraRefugioPuente.unity",
-        "Assets/_HastaElUltimoBarrio/Scenes/Niveles/LVL_07_AislamientoFuga.unity",
-        "Assets/_HastaElUltimoBarrio/Scenes/Niveles/LVL_08_DepositoRegulacion.unity",
-        "Assets/_HastaElUltimoBarrio/Scenes/Niveles/LVL_09_PlazaControlEquidad.unity"
+        "Assets/The water is gone/Scenes/MenuPrincipal.unity",
+        "Assets/The water is gone/Scenes/Niveles/LVL_01_GaleriaCaptacion.unity",
+        "Assets/The water is gone/Scenes/Niveles/LVL_02_TunelPresion.unity",
+        "Assets/The water is gone/Scenes/Niveles/LVL_03_SifonMercado.unity",
+        "Assets/The water is gone/Scenes/Niveles/LVL_04_ConductoSalud.unity",
+        "Assets/The water is gone/Scenes/Niveles/LVL_05_ImpulsionLadera.unity",
+        "Assets/The water is gone/Scenes/Niveles/LVL_06_CamaraRefugioPuente.unity",
+        "Assets/The water is gone/Scenes/Niveles/LVL_07_AislamientoFuga.unity",
+        "Assets/The water is gone/Scenes/Niveles/LVL_08_DepositoRegulacion.unity",
+        "Assets/The water is gone/Scenes/Niveles/LVL_09_PlazaControlEquidad.unity"
     };
 
     [MenuItem("Tools/Hasta el último barrio/Registrar las 10 escenas en Build Profiles")]

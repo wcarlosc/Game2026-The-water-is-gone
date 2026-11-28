@@ -19,15 +19,10 @@ public class DronController : MonoBehaviour
     public float consumoPosado = 0.05f;
     public float umbralPocoCombustible = 3f;
 
-<<<<<<< HEAD:Assets/The water is gone/Scripts/Dron/DronController.cs
-    [Header("Aterrizaje")]
-    [Tooltip("Velocidad vertical máxima (bajando) para posarse sin que cuente como choque.")]
-    public float velocidadAterrizaje = 4.5f;
+    [Header("Despegue")]
     [Tooltip("Tiempo tras un impulso en el que no se vuelve a posar, para poder despegar.")]
     public float tiempoDespegue = 0.25f;
 
-=======
->>>>>>> origin/main:Assets/_HastaElUltimoBarrio/Scripts/Dron/DronController.cs
     [Header("Referencias")]
     public Transform visual;
     public Animation animacion;
@@ -194,21 +189,8 @@ public class DronController : MonoBehaviour
             return;
         }
 
-<<<<<<< HEAD:Assets/The water is gone/Scripts/Dron/DronController.cs
-        if (capa == capaSeguro && !posado && despegando <= 0f)
-        {
-            bool desdeArriba = false;
-            for (int i = 0; i < c.contactCount; i++)
-                if (c.GetContact(i).normal.y > 0.6f) { desdeArriba = true; break; }
-            if (!desdeArriba) return;
-
-            // Solo cuenta la velocidad de bajada: deslizarse de lado sobre la plataforma no es un choque.
-            float vel = entrada ? Mathf.Abs(c.relativeVelocity.y) : Mathf.Max(0f, -rb.linearVelocity.y);
-            if (vel <= velocidadAterrizaje) Posar(c.collider);
-            else if (entrada) Chocar(); // llegó demasiado rápido
-=======
         // Caer sobre una plataforma segura siempre la cuenta como checkpoint, sin importar la velocidad.
-        if (capa == capaSeguro && !posado && LlegaDesdeArriba(c))
+        if (capa == capaSeguro && !posado && despegando <= 0f && LlegaDesdeArriba(c))
             Posar(c.collider);
     }
 
@@ -222,7 +204,6 @@ public class DronController : MonoBehaviour
         {
             var p = c.GetContact(i);
             if (p.normal.y > 0.5f || p.point.y >= tope - 0.05f) return true;
->>>>>>> origin/main:Assets/_HastaElUltimoBarrio/Scripts/Dron/DronController.cs
         }
         return false;
     }
