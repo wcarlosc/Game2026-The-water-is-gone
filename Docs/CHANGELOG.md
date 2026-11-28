@@ -2,6 +2,14 @@
 
 Lo más reciente arriba. Formato: fecha, qué cambió, por qué y qué documentos toca.
 
+## 2026-11-28 · Niveles 3 y 4
+
+- `LVL_03_PatioCentral` y `LVL_04_CalleFuga` construidos con piezas de `Prefabs/Kit_Superficie` (cada prefab trae su collider; ninguno es una malla no convexa).
+- Scripts nuevos en `Scripts/Vizcacha`, `RedAgua`, `Peligros` y `Niveles`. Shaders propios en `Art/Shaders`.
+- Orden: 1 → 2 → 3 → 4 (Build Profiles y `CatalogoFichasMision`).
+- UI inicial rediseñada y desactivada: `ConfiguracionJuego.UIInicialActiva`.
+- Cambios frente a la ficha: en N03 la palanca del desagüe está en una isla junto a T1 (recorrido de unos 28 m) y la cisterna se abre con una llave junto a V1. En N04 la calle mide 44 m.
+
 ## 2026-11-28 · Reorganización para `Docs/`
 
 - Se fusionan las carpetas 01-06 con el diseño final (antes `08 Desarrollo final`) y desaparece la 08.

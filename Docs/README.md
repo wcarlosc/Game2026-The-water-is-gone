@@ -22,7 +22,8 @@ Documentación única del juego. Esta carpeta se usa como **`Docs/` en la raíz 
 | Niveles 1 y 2 | **Implementados** y encadenados. Falta sonido, partículas y ajuste de dificultad |
 | Vizcacha en tercera persona | **Prototipo** en `SC_Vizcacha_3raPersona` (caminar, correr, saltar, 9 acciones) |
 | Árboles andinos (12 prefabs) | **Importados** |
-| Niveles 3 a 12 | **Diseñados**, sin construir |
+| Niveles 3 y 4 | **Implementados** (primera versión) y encadenados tras el 2. Faltan vecinos, cinemática y mejoras de animación |
+| Niveles 5 a 12 | **Diseñados**, sin construir |
 | Menú, cinemáticas, guardado, telemetría | **Diseñados**, sin construir |
 
 ## Mapa

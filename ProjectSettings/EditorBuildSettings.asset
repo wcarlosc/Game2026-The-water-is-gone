@@ -12,7 +12,10 @@ EditorBuildSettings:
     path: Assets/Scenes/Niveles/LVL_02_TunelPresion.unity
     guid: 2d275c5926e93cb4a860382d6a517861
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/Scenes/Niveles/LVL_03_PatioCentral.unity
+    guid: 1b59d023edc97e7499e1dd6a920ba81d
+  - enabled: 1
+    path: Assets/Scenes/Niveles/LVL_04_CalleFuga.unity
+    guid: 42cc2498b9402ec46926457252af3d33
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

@@ -246,6 +246,7 @@ public class HUDRed3D : MonoBehaviour
 
         var btnMenu = Boton(res, "Volver al Menú Principal", Vector2.zero, new Vector2(320f, 48f),
             Ambar, Color.black, VolverMenuPrincipal);
+        btnMenu.gameObject.SetActive(ConfiguracionJuego.UIInicialActiva);
         var rtBtnMenu = (RectTransform)btnMenu.transform;
         rtBtnMenu.anchorMin = rtBtnMenu.anchorMax = new Vector2(0.5f, 0f);
         rtBtnMenu.pivot = new Vector2(0.5f, 0f);

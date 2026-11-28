@@ -38,8 +38,8 @@ namespace HastaElUltimoBarrio.Dominio
             "MenuPrincipal",
             "LVL_01_GaleriaCaptacion",
             "LVL_02_TunelPresion",
-            "LVL_03_SifonMercado",
-            "LVL_04_ConductoSalud",
+            "LVL_03_PatioCentral",
+            "LVL_04_CalleFuga",
             "LVL_05_ImpulsionLadera",
             "LVL_06_CamaraRefugioPuente",
             "LVL_07_AislamientoFuga",
@@ -92,43 +92,45 @@ namespace HastaElUltimoBarrio.Dominio
 
             switch (clave)
             {
-                case "LVL_03_SifonMercado":
+                case "LVL_03_PatioCentral":
                     return new FichaMisionNivel
                     {
                         ClaveEscena = clave,
-                        EtiquetaFase = "FASE 2 · TRANSICIÓN A SUPERFICIE 3D",
-                        Titulo = "Nivel 3 · Ruta Exterior al Mercado",
-                        SituacionBarrio =
-                            "El diagnóstico subterráneo terminó. Ahora conduces el Rover SCADA en superficie 3D hacia el acceso " +
-                            "del Mercado Popular sorteando derrumbes y fugas fijas (sin obstáculos móviles).",
+                        EtiquetaFase = "EL PUEBLO",
+                        Titulo = "Nivel 3 · Patio de la central",
+                        SituacionBarrio = "Los planos son viejos: antes de cerrar nada hay que saber qué tubo va adónde. Abre la válvula de prueba y mira por dónde corre el agua.",
                         EsSuperficie3D = true,
-                        Controles = ControlesRoverTransicion,
+                        Controles = new[]
+                        {
+                            new FilaControlMision("WASD", "Caminar", "Shift corre y Espacio salta."),
+                            new FilaControlMision("E", "Usar", "Válvulas, tapones y palancas."),
+                            new FilaControlMision("Q", "Pulso", "Deja ver los tramos secos."),
+                            new FilaControlMision("RATÓN", "Mirar", "La rueda acerca la cámara.")
+                        },
                         PasosGanar = new[]
                         {
-                            "Conduce con [WASD / Flechas] adaptándote al movimiento isométrico en superficie.",
-                            "Esquiva escombros, zanjas y tuberías rotas estáticas marcadas en capa Peligro.",
-                            "Recoge las baterías ámbar para acumular reserva hacia los niveles con movimiento.",
-                            "Entra en la plataforma de salida (Finish) para avanzar al corredor de Salud."
+                            "Sigue el agua, encuentra el ramal mudo y gánale la carrera al frente."
                         }
                     };
 
-                case "LVL_04_ConductoSalud":
+                case "LVL_04_CalleFuga":
                     return new FichaMisionNivel
                     {
                         ClaveEscena = clave,
-                        EtiquetaFase = "FASE 2 · RUTA 3D CON OBSTÁCULOS MÓVILES",
-                        Titulo = "Nivel 4 · Corredor al Centro de Salud",
-                        SituacionBarrio =
-                            "Atraviesas el corredor urbano rumbo al Centro de Salud frente a las primeras barreras de obra " +
-                            "oscilantes y géiseres intermitentes a presión.",
+                        EtiquetaFase = "EL PUEBLO",
+                        Titulo = "Nivel 4 · Calle de la fuga",
+                        SituacionBarrio = "La tubería principal está partida y la calle es un río. Para repararla hay que aislarla: cerrar a ambos lados y abrir un desvío.",
                         EsSuperficie3D = true,
-                        Controles = ControlesRoverObstaculos,
+                        Controles = new[]
+                        {
+                            new FilaControlMision("E", "Agarrar válvula", "E de nuevo para soltar."),
+                            new FilaControlMision("A / D", "Cerrar / abrir", "Deprisa sube la tensión."),
+                            new FilaControlMision("SHIFT", "Girar suave", "Sin golpe de ariete."),
+                            new FilaControlMision("E", "Argollas", "Agárrate cuando la corriente apriete.")
+                        },
                         PasosGanar = new[]
                         {
-                            "Observa el pre-aviso ámbar de los géiseres y el vaivén de las barreras antes de cruzar.",
-                            "Conduce con [WASD / Flechas] evitando impactos en capa Peligro (máximo 5 choques).",
-                            "Desvíate por los carriles laterales seguros para recoger baterías de respaldo.",
-                            "Alcanza la plataforma PF_ZonaSalida (Finish) preservando el puntaje y energía."
+                            "Cierra A (arriba) y B (abajo). Después abre el desvío C."
                         }
                     };
 
@@ -270,18 +272,6 @@ namespace HastaElUltimoBarrio.Dominio
                     ("Nivel 2 · Túnel de Presión",
                      "El conducto presenta desniveles en zigzag con zonas estrechas. Aprovecha las plataformas seguras para guardar tu punto de reaparición.",
                      "Recoge las baterías ámbar del recorrido para iniciar el siguiente tramo con reserva adicional.")
-                },
-                {
-                    "LVL_03_SifonMercado",
-                    ("Nivel 3 · Sifón del Mercado",
-                     "Cruzas la galería bajo el Mercado Popular para verificar las válvulas maestras que abastecen la zona comercial baja.",
-                     "Controla los impulsos cortos en los giros antes de alcanzar la plataforma de salida.")
-                },
-                {
-                    "LVL_04_ConductoSalud",
-                    ("Nivel 4 · Conducto del Centro de Salud",
-                     "Tramo con obstáculos móviles cinemáticos (compuertas y chorros activos). Observa su ritmo antes de acelerar con el dron.",
-                     "Sincroniza el cruce de los chorros intermitentes sin tocar los bloques en rojo/peligro.")
                 },
                 {
                     "LVL_05_ImpulsionLadera",
