@@ -112,3 +112,33 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# --- Reglas propias del proyecto ---
+
+# Tests (no se versionan)
+/Assets/The water is gone/Tests/
+/Assets/The water is gone/Tests.meta
+
+# Capturas de pantalla del editor
+/[Aa]ssets/[Ss]creenshots/
+/[Aa]ssets/[Ss]creenshots.meta
+_Capturas/
+_Capturas.meta
+
+# Archivos de ejemplo de la plantilla de Unity
+/[Aa]ssets/TutorialInfo/
+/[Aa]ssets/TutorialInfo.meta
+
+# Copias que dejan las herramientas de merge
+*.orig
+*.orig.meta
+*.rej
+*.rej.meta
+
+# Configuracion personal de Obsidian
+.obsidian/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+[Dd]esktop.ini
