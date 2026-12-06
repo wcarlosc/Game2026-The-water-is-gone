@@ -115,10 +115,6 @@ InitTestScene*.unity*
 
 # --- Reglas propias del proyecto ---
 
-# Tests (no se versionan)
-/Assets/Tests/
-/Assets/Tests.meta
-
 # Capturas de pantalla del editor
 /[Aa]ssets/[Ss]creenshots/
 /[Aa]ssets/[Ss]creenshots.meta

@@ -3,8 +3,8 @@ using System.IO;
 using UnityEditor;
 using UnityEngine;
 
-// Utilidad de Editor para registrar las 10 escenas oficiales en Build Profiles cuando
-// esten integradas en main (NO modifica EditorBuildSettings.asset en ramas de desarrollo).
+// Utilidad de Editor para registrar las 8 escenas oficiales en Build Profiles cuando
+// esten integradas en main (MenuPrincipal + 7 escenas jugables en M1, M2 y M3).
 public static class RegistroEscenasBuild
 {
     public static readonly string[] RutasDiezEscenas =
@@ -14,14 +14,12 @@ public static class RegistroEscenasBuild
         "Assets/Scenes/Niveles/LVL_02_TunelPresion.unity",
         "Assets/Scenes/Niveles/LVL_03_PatioCentral.unity",
         "Assets/Scenes/Niveles/LVL_04_CalleFuga.unity",
-        "Assets/Scenes/Niveles/LVL_05_ImpulsionLadera.unity",
-        "Assets/Scenes/Niveles/LVL_06_CamaraRefugioPuente.unity",
         "Assets/Scenes/Niveles/LVL_07_AislamientoFuga.unity",
         "Assets/Scenes/Niveles/LVL_08_DepositoRegulacion.unity",
         "Assets/Scenes/Niveles/LVL_09_PlazaControlEquidad.unity"
     };
 
-    [MenuItem("Tools/The water is gone/Registrar las 10 escenas en Build Profiles")]
+    [MenuItem("Tools/The water is gone/Registrar las 8 escenas en Build Profiles")]
     public static void RegistrarInteractivo()
     {
         var presentes = new List<EditorBuildSettingsScene>();

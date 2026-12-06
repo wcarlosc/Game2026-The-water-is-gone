@@ -40,8 +40,6 @@ namespace HastaElUltimoBarrio.Dominio
             "LVL_02_TunelPresion",
             "LVL_03_PatioCentral",
             "LVL_04_CalleFuga",
-            "LVL_05_ImpulsionLadera",
-            "LVL_06_CamaraRefugioPuente",
             "LVL_07_AislamientoFuga",
             "LVL_08_DepositoRegulacion",
             "LVL_09_PlazaControlEquidad"
@@ -179,7 +177,7 @@ namespace HastaElUltimoBarrio.Dominio
                     {
                         ClaveEscena = clave,
                         EtiquetaFase = "FASE 3 · RED HIDRÁULICA 3D",
-                        Titulo = "Nivel 7 · Calle de la Fuga",
+                        Titulo = "Sector 7 · Aislamiento SCADA de Rotura",
                         SituacionBarrio =
                             "Ingresas al sector con consolas SCADA activas. Una rotura abierta al Norte desperdicia el 45% " +
                             "del caudal mientras el Centro de Salud permanece cerrado y sin esterilización.",
@@ -246,7 +244,7 @@ namespace HastaElUltimoBarrio.Dominio
                         PasosGanar = new[]
                         {
                             "Conduce al Noroeste y cierra con [E] la Válvula de Aislamiento de Rotura.",
-                            "Pulsa [Q] y ajusta - / + (ej. 30%, 40%, 60%, 60%, 100%) hasta poner en verde las 5 tarjetas sociales.",
+                            "Pulsa [Q] y ajusta [ - / + ] hasta poner en verde las 5 tarjetas sociales.",
                             "Pulsa «Aplicar a Red» (o ajusta en campo con [E]) y confirma la presurización con [P].",
                             "Observa encenderse el lavadero comunitario y posa el Rover en la plataforma final."
                         }

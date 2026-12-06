@@ -47,7 +47,8 @@ namespace HastaElUltimoBarrio.Dominio
     public class TelemetryService
     {
         readonly bool guardarAutoEnDisco;
-        readonly string rutaArchivo;
+        readonly string rutaPersonalizadaExplicita;
+        string rutaArchivo;
         SesionTelemetriaDto sesionActual;
         RegistroNivelDto nivelEnCurso;
 
@@ -58,9 +59,7 @@ namespace HastaElUltimoBarrio.Dominio
         public TelemetryService(bool guardarAutoEnDisco = true, string rutaPersonalizada = null)
         {
             this.guardarAutoEnDisco = guardarAutoEnDisco;
-            rutaArchivo = string.IsNullOrEmpty(rutaPersonalizada)
-                ? Path.Combine(Application.persistentDataPath, "telemetria_sesiones.json")
-                : rutaPersonalizada;
+            rutaPersonalizadaExplicita = rutaPersonalizada;
             IniciarSesion();
         }
 
@@ -72,6 +71,22 @@ namespace HastaElUltimoBarrio.Dominio
                 fechaIsoUtc = DateTime.UtcNow.ToString("o")
             };
             nivelEnCurso = null;
+            rutaArchivo = ResolverRutaSesion(sesionActual.sessionId);
+        }
+
+        string ResolverRutaSesion(string idSesion)
+        {
+            string nombreArchivo = $"sesion_{DateTime.UtcNow:yyyyMMdd_HHmmss_fff}_{idSesion}.json";
+            if (string.IsNullOrEmpty(rutaPersonalizadaExplicita))
+                return Path.Combine(Application.persistentDataPath, "telemetria", nombreArchivo);
+
+            if (Path.HasExtension(rutaPersonalizadaExplicita)
+                && string.Equals(Path.GetExtension(rutaPersonalizadaExplicita), ".json", StringComparison.OrdinalIgnoreCase))
+            {
+                return rutaPersonalizadaExplicita;
+            }
+
+            return Path.Combine(rutaPersonalizadaExplicita, nombreArchivo);
         }
 
         public void IniciarNivel(string escena, float energiaInicial)
@@ -153,9 +168,16 @@ namespace HastaElUltimoBarrio.Dominio
         public string GuardarEnArchivo(string rutaExplicita = null)
         {
             string destino = string.IsNullOrEmpty(rutaExplicita) ? rutaArchivo : rutaExplicita;
+            string contenido = ExportarJson(true);
             string dir = Path.GetDirectoryName(destino);
             if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
-            File.WriteAllText(destino, ExportarJson(true));
+            File.WriteAllText(destino, contenido);
+
+            if (string.IsNullOrEmpty(rutaExplicita) && string.IsNullOrEmpty(rutaPersonalizadaExplicita))
+            {
+                string espejo = Path.Combine(Application.persistentDataPath, "telemetria_sesiones.json");
+                File.WriteAllText(espejo, contenido);
+            }
             return destino;
         }
 
