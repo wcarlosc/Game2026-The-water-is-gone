@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/MenuPrincipal.unity
+    guid: 6a6b54e4d7efca14585405d21fca1869
+  - enabled: 1
     path: Assets/Scenes/Niveles/LVL_01_GaleriaCaptacion.unity
     guid: a50e4873db4cc59499db75708a92fc6c
   - enabled: 1
@@ -17,5 +20,14 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Niveles/LVL_04_CalleFuga.unity
     guid: 42cc2498b9402ec46926457252af3d33
+  - enabled: 1
+    path: Assets/Scenes/Niveles/LVL_07_AislamientoFuga.unity
+    guid: a728edb87eadb5c4f85422a4a77e53dd
+  - enabled: 1
+    path: Assets/Scenes/Niveles/LVL_08_DepositoRegulacion.unity
+    guid: ce8a5b00593c91b43811aeb309ce4595
+  - enabled: 1
+    path: Assets/Scenes/Niveles/LVL_09_PlazaControlEquidad.unity
+    guid: 380b348ef1b629f49bae084c9f63cb54
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

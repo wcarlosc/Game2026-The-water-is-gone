@@ -130,6 +130,8 @@ public class GestorRedSuperficie : MonoBehaviour
 
         if (!ModoSimulacionActivo)
             SincronizarDiccionarioSimulacion();
+        else
+            aperturasSimuladas[nodo.aristaId] = nuevaApertura;
 
         AudioManager.Instancia.SonarAgua();
         EvaluarYNotificar(!ModoSimulacionActivo);
@@ -191,15 +193,47 @@ public class GestorRedSuperficie : MonoBehaviour
         var lm = LevelManager.Instancia;
         if (lm != null && lm.Terminado) return;
 
-        IntentosPresurizacion++;
         if (ModoSimulacionActivo)
-            RestaurarVistaReal();
+        {
+            if (permitirRegulacionRemotaEnHUD)
+            {
+                AplicarSimulacionARealSiPermitido();
+            }
+            else
+            {
+                if (HUDRed3D.Instancia != null)
+                    HUDRed3D.Instancia.MostrarAlertaTemporal(
+                        "Simulación activa: vuelve a Vista Real [Q] y ajusta en campo con [E] antes de confirmar [P].", 3.2f);
+                return;
+            }
+        }
         else
+        {
             EvaluarYNotificar(true);
+        }
 
+        IntentosPresurizacion++;
         var res = ResultadoReal;
+
+        var valoresApertura = new List<float>();
+        foreach (var a in Grafo.Aristas)
+        {
+            if (a.TieneValvula) valoresApertura.Add(a.Apertura);
+        }
+
+        float jainOpt = SolucionOptima != null && SolucionOptima.ResultadoOptimo != null
+            ? SolucionOptima.ResultadoOptimo.IndiceEquidadJain
+            : 1f;
+
         if (res.FugaActivaDetectada || !res.TodosAbastecidos)
         {
+            GameManager.Instancia.Telemetria.RegistrarResultadoHidraulico(
+                IntentosPresurizacion,
+                res.IndiceEquidadJain,
+                jainOpt,
+                false,
+                valoresApertura);
+
             AudioManager.Instancia.SonarChoque();
             Vector3 pos = Vector3.zero;
             var rover = FindAnyObjectByType<RoverController>();
@@ -217,16 +251,6 @@ public class GestorRedSuperficie : MonoBehaviour
         RedEquilibradaConfirmada = true;
         AudioManager.Instancia.SonarAgua();
         ActualizarIndicadorSalida(true);
-
-        var valoresApertura = new List<float>();
-        foreach (var a in Grafo.Aristas)
-        {
-            if (a.TieneValvula) valoresApertura.Add(a.Apertura);
-        }
-
-        float jainOpt = SolucionOptima != null && SolucionOptima.ResultadoOptimo != null
-            ? SolucionOptima.ResultadoOptimo.IndiceEquidadJain
-            : 1f;
 
         GameManager.Instancia.Telemetria.RegistrarResultadoHidraulico(
             IntentosPresurizacion,
