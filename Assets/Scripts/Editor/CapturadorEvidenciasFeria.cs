@@ -37,7 +37,6 @@ public static class CapturadorEvidenciasFeria
         var cam = Camera.main;
         if (ui != null)
         {
-            InvocarPrivado(ui, "ConstruirInterfaz");
             var cg = ui.GetComponentInChildren<CanvasGroup>(true);
             if (cg != null) cg.alpha = 1f;
             AjustarCanvasParaCamara(ui.gameObject, cam);

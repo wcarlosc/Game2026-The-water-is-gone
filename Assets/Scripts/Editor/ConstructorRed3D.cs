@@ -5,7 +5,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Construye por codigo MenuPrincipal y los niveles 3D isometricos de superficie (Menu + LVL_07..09)
+// Construye por codigo los niveles 3D isometricos de superficie (LVL_07..09)
 // usando prefabs reales de Kit_Pueblo, sin tocar EditorBuildSettings ni las escenas 2.5D de main.
 public static class ConstructorRed3D
 {
@@ -14,7 +14,7 @@ public static class ConstructorRed3D
 
     static int capaJugador, capaSeguro, capaPeligro, capaRecolectable, capaInteractuable;
 
-    [MenuItem("Tools/The water is gone/Construir menú y niveles 7-9 (Red 3D)")]
+    [MenuItem("Tools/The water is gone/Construir niveles 7-9 (Red 3D)")]
     public static void ConstruirRed3DCompletaInteractivo()
     {
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
@@ -27,7 +27,7 @@ public static class ConstructorRed3D
         EjecutarConstruccionCompleta();
     }
 
-    [MenuItem("Tools/The water is gone/Construir menú y nivel 7 (Red 3D)")]
+    [MenuItem("Tools/The water is gone/Construir nivel 7 (alias, Red 3D)")]
     public static void ConstruirMenuYNivel7Interactivo()
     {
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
@@ -44,13 +44,12 @@ public static class ConstructorRed3D
     {
         InicializarCapasYMateriales();
         AsegurarPrefabRover();
-        ConstruirMenuPrincipal();
         ConstruirNivel7();
         ConstruirNivel8();
         ConstruirNivel9();
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
-        Debug.Log("[ConstructorRed3D] MenuPrincipal y LVL_07..LVL_09 generados correctamente.");
+        Debug.Log("[ConstructorRed3D] LVL_07..LVL_09 generados correctamente.");
     }
 
     static void InicializarCapasYMateriales()
@@ -310,39 +309,7 @@ public static class ConstructorRed3D
         }
     }
 
-    // ================================================================== MENU PRINCIPAL
-    public static void ConstruirMenuPrincipal()
-    {
-        var escena = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
-        var esc = new GameObject("VinyetaLavadero").transform;
-
-        // Piso 16x16 m
-        for (int x = -8; x < 8; x += 2)
-        {
-            for (int z = -8; z < 8; z += 2)
-                Poner("Suelos/suelo_losas_piedra", new Vector3(x + 1f, 0f, z + 1f), Vector3.zero, Vector3.one, esc);
-        }
-
-        Poner("Equipos/lavadero", new Vector3(2.8f, 0f, -0.8f), new Vector3(0f, -155f, 0f), Vector3.one * 1.15f, esc);
-        Poner("Edificios/casa_ladrillo", new Vector3(5.2f, 0f, 3.8f), new Vector3(0f, 180f, 0f), Vector3.one, esc);
-        Poner("Edificios/clinica", new Vector3(-3.2f, 0f, 5.2f), new Vector3(0f, 15f, 0f), Vector3.one, esc);
-        Poner("Edificios/fuente", new Vector3(0.4f, -0.4f, 6.8f), Vector3.zero, Vector3.one, esc);
-        Poner("Naturaleza/eucalipto", new Vector3(6.6f, 0f, -2.5f), Vector3.zero, Vector3.one * 1.2f, esc);
-        Poner("Naturaleza/montana", new Vector3(6f, -2f, 44f), new Vector3(0f, 25f, 0f), new Vector3(5.5f, 4.2f, 5.5f), esc);
-
-        var cam = Camera.main;
-        cam.transform.SetPositionAndRotation(new Vector3(-4.2f, 4.0f, -8.5f), Quaternion.Euler(17f, 24f, 0f));
-        cam.fieldOfView = 34f;
-        cam.farClipPlane = 180f;
-        cam.clearFlags = CameraClearFlags.Skybox;
-
-        ConfigurarIluminacionSuperficie();
-
-        var ui = new GameObject("UI_MenuPrincipal").AddComponent<MenuPrincipalUI>();
-        ui.escenaIniciarMision = "LVL_01_GaleriaCaptacion";
-
-        EditorSceneManager.SaveScene(escena, R + "Scenes/MenuPrincipal.unity");
-    }
+    // MenuPrincipal.unity ya no se genera por codigo: se edita a mano en la escena.
 
     // ================================================================== NIVEL 7 (AISLAMIENTO DE FUGA)
     public static void ConstruirNivel7()
