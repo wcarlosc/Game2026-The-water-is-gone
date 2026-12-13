@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: M_AguaCalle
-  m_Shader: {fileID: 4800000, guid: d2860148c4ab3334b8caea3a8d758fc5, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: b29bc435682735449a974c5b78fba124, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -16,21 +16,59 @@ Material:
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
+  m_CustomRenderQueue: 3000
   stringTagMap: {}
-  disabledShaderPasses: []
+  disabledShaderPasses:
+  - MOTIONVECTORS
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
-    m_TexEnvs: []
+    m_TexEnvs:
+    - _Textura:
+        m_Texture: {fileID: 2800000, guid: b7f15f7e794cd8444a1a8553f6025545, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _AlturaOla: 0.045
+    - _Ambiente: 1
     - _Caudal: 1
+    - _Emision: 0
     - _Escala: 1.4
+    - _Espuma: 0.3
     - _Flujo: 2
+    - _QueueControl: 0
+    - _QueueOffset: 0
+    - _Rayas: 0.6
+    - _Suavidad: 0.85
     m_Colors:
-    - _Claro: {r: 0.54999995, g: 0.95, b: 0.96999997, a: 0.88}
-    - _Color: {r: 0.15999997, g: 0.62, b: 0.68, a: 0.62}
+    - _Claro: {r: 0.55, g: 0.95, b: 0.97, a: 0.88}
+    - _Color: {r: 0.16, g: 0.62, b: 0.68, a: 0.62}
     - _Destello: {r: 2.2, g: 2.4, b: 2.2, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
+--- !u!114 &5866395197134935395
+MonoBehaviour:
+  m_ObjectHideFlags: 11
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Editor::UnityEditor.Rendering.Universal.AssetVersion
+  version: 10
