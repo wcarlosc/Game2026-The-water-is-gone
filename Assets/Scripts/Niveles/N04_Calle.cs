@@ -23,7 +23,7 @@ public class N04_Calle : MonoBehaviour
     public ParticleSystem[] rotura;
     public ParticleSystem[] retorno;
     public Light[] lucesRotura;
-    [HideInInspector] public AudioSource rugido;
+    public AudioSource rugido;
     public GameObject arcoiris;
     public ChorroBarredor barredor;
     public ChorroVertical vertical;
@@ -33,6 +33,8 @@ public class N04_Calle : MonoBehaviour
     public BalizaGiratoria baliza;
     public AmbientePueblo ambiente;
     public ZonaSalida salida;
+    [Tooltip("Puerta de la salida: se abre al desviar el agua.")]
+    public CompuertaContrapeso compuerta;
 
     public bool Retorno => !c.Cerrada && !b.Cerrada;
     public bool Resuelto { get; private set; }
@@ -42,6 +44,8 @@ public class N04_Calle : MonoBehaviour
     MaterialPropertyBlock bloque;
     bool dijoToro, dijoSalida, dijoRetorno, aCerrada, reventoAlgo, dijoSubir;
     HUDPueblo Hud => HUDPueblo.Instancia;
+    const int Pasos = 4;
+    int paso;
 
     void Start()
     {
@@ -51,8 +55,6 @@ public class N04_Calle : MonoBehaviour
         mercado.Fijar(0);
         desvio.Fijar(0);
         foreach (var r in retorno) r.Stop();
-        rugido = SonidoSintetico.Bucle(rotura[0].transform, SonidoSintetico.Agua, 0.9f);
-        rugido.maxDistance = 45f;
         a.AlAriete += v => Ariete(v, j3);
         b.AlAriete += v => Ariete(v, j1);
         c.AlAriete += v => Ariete(v, j2);
@@ -68,7 +70,19 @@ public class N04_Calle : MonoBehaviour
     {
         yield return new WaitForSeconds(2.5f);
         Hud?.Decir("Illari", "Ay, mamita. Es un río.", 2.4f);
-        Hud?.Objetivo("Aísla la rotura: cierra A (arriba) y B (abajo). Luego abre el desvío C.");
+        Hud?.Decir("Chaski", "El tubo se rompió. Cerramos B y A, una a cada lado, y abrimos el desvío C.", 3.6f);
+    }
+
+    // El paso sale del estado de las válvulas: aunque se haga en otro orden, la indicación es correcta.
+    void Guiar()
+    {
+        int p = Resuelto ? 4 : !b.Cerrada ? 1 : !a.Cerrada ? 2 : 3;
+        if (p == paso || Hud == null) return;
+        paso = p;
+        if (p == 1) Hud.Paso(1, Pasos, "Cierra la válvula B, en el muro izquierdo: agárrala con E y mantén A. Con Shift giras sin romper nada.", b.transform);
+        else if (p == 2) Hud.Paso(2, Pasos, "Sube contra la corriente y cierra la válvula A, al final de la calle. Por ahí entra el agua.", a.transform);
+        else if (p == 3) Hud.Paso(3, Pasos, "Abre la válvula C, a media calle en el muro derecho: agárrala con E y mantén D.", c.transform);
+        else Hud.Paso(4, Pasos, "¡Rotura aislada! El agua ya va por el desvío…");
     }
 
     void Ariete(ValvulaTactil v, JuntaDebil j)
@@ -86,8 +100,7 @@ public class N04_Calle : MonoBehaviour
         if (!a.Cerrada && !dijoSalida)
         {
             dijoSalida = true;
-            Hud?.Decir("Chaski", "Cerraste la salida, no la entrada.", 2.8f);
-            Hud?.Objetivo("El agua sigue viniendo de arriba: sube contra la corriente y cierra A.");
+            Hud?.Decir("Chaski", "B cerrada. Pero el agua entra por arriba: ahora la válvula A.", 2.8f);
         }
         Comprobar();
     }
@@ -102,15 +115,14 @@ public class N04_Calle : MonoBehaviour
         if (arcoiris != null) arcoiris.SetActive(false);
         if (barredor != null) barredor.Apagar();
         if (vertical != null) vertical.Apagar();
-        if (bidones != null) bidones.activo = false;
+        foreach (var s in FindObjectsByType<SpawnerRodante>()) s.activo = false;
+        foreach (var s in FindObjectsByType<ChorroBarredor>()) if (s.activo) s.Apagar();
         baliza.Apagar();
         ambiente.Destello(0.35f, 2.5f);
         yield return new WaitForSeconds(1.8f);
         Hud?.Decir("Illari", "…Qué silencio.", 2.4f);
         for (int i = 0; i < 4; i++) { SonidoSintetico.Sonar(SonidoSintetico.Gota, rotura[0].transform.position, 0.9f, 0.9f + i * 0.08f); yield return new WaitForSeconds(0.6f); }
         Comprobar();
-        if (!Resuelto)
-            Hud?.Objetivo(b.Cerrada ? "Abre el desvío C, a media calle." : "Baja (la calle resbala) y cierra B antes de abrir el desvío C.");
     }
 
     IEnumerator Callar()
@@ -125,8 +137,7 @@ public class N04_Calle : MonoBehaviour
         if (!b.Cerrada && !dijoRetorno)
         {
             dijoRetorno = true;
-            Hud?.Decir("Chaski", "Le abriste la puerta de atrás.", 2.6f);
-            Hud?.Objetivo("El agua vuelve por abajo: cierra B.");
+            Hud?.Decir("Chaski", "Con B abierta el agua vuelve por abajo. Hay que cerrar B.", 2.8f);
         }
         Comprobar();
     }
@@ -140,7 +151,7 @@ public class N04_Calle : MonoBehaviour
 
     IEnumerator Ganar()
     {
-        Hud?.Objetivo("El desvío está llevando el agua. Síguela.");
+        Guiar();
         bool listo = false;
         desvio.Llenar(5f, 1f, () => listo = true);
         yield return new WaitUntil(() => listo);
@@ -150,12 +161,14 @@ public class N04_Calle : MonoBehaviour
         if (!reventoAlgo) Hud?.Mensaje("¡Ni una junta rota!", 2.4f);
         yield return new WaitForSeconds(2f);
         Hud?.Decir("Illari", "V-07… «Revisada».", 2.4f);
-        Hud?.Objetivo("Sal por el callejón, arriba de la calle.");
+        Hud?.Paso(4, Pasos, "¡El Mercado tiene agua! Sal por la puerta que se abrió, arriba de la calle a la derecha.", salida.transform);
+        if (compuerta != null) compuerta.Abrir();
         salida.Activar();
     }
 
     void Update()
     {
+        Guiar();
         // Cuánta agua baja por la calle.
         float obj = a.Cerrada ? 0f : Mathf.Lerp(0.35f, 1f, a.apertura);
         if (!a.Cerrada && b.Cerrada) obj = Mathf.Min(1f, obj * 1.15f);

@@ -22,8 +22,11 @@ public class ValvulaTactil : Interactuable
     public event Action<ValvulaTactil> AlAriete;
     public event Action<ValvulaTactil> AlAgarrar;
 
+    [Header("Objetos de la escena")]
+    public AudioSource bramido;
+    public AudioSource chirrido;
+
     IllariController quien;
-    AudioSource bramido, chirrido;
     Vector3 tuboPos;
     bool avisoCerrada, avisoAbierta;
     float gotas;
@@ -32,8 +35,6 @@ public class ValvulaTactil : Interactuable
 
     void Start()
     {
-        bramido = SonidoSintetico.Bucle(transform, SonidoSintetico.Bramido, 0f);
-        chirrido = SonidoSintetico.Bucle(transform, SonidoSintetico.Chirrido, 0f);
         if (tubo != null) tuboPos = tubo.localPosition;
         avisoCerrada = Cerrada;
         avisoAbierta = Abierta;

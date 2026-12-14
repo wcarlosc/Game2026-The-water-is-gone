@@ -15,8 +15,10 @@ public abstract class Interactuable : MonoBehaviour
     [Tooltip("Luz ámbar que señala que se puede usar.")]
     public Light luz;
 
+    [Tooltip("Luz que se enciende con el pulso de diagnóstico (Q).")]
+    public Light destello;
+
     float intensidadLuz;
-    Light destello;
 
     public virtual bool Disponible => habilitado && isActiveAndEnabled;
     public virtual string Aviso => textoAviso;
@@ -41,7 +43,6 @@ public abstract class Interactuable : MonoBehaviour
 
     public void Destacar(bool si)
     {
-        if (si && destello == null) destello = EfectosAgua.Luz(transform, desfaseAviso, UIEstilo.Ambar, 3.5f, 6f);
         if (destello != null) destello.enabled = si;
     }
 }

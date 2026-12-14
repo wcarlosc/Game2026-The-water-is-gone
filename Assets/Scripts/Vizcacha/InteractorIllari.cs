@@ -9,6 +9,9 @@ public class InteractorIllari : MonoBehaviour
     public float costoPulso = 1f;
     public float enfriamientoPulso = 6f;
 
+    [Tooltip("Objeto de la escena con la onda del pulso (empieza apagado).")]
+    public PulsoDiagnostico pulso;
+
     IllariController illari;
     Interactuable actual;
     float proximoPulso;
@@ -59,8 +62,9 @@ public class InteractorIllari : MonoBehaviour
         }
         primerPulso = false;
         proximoPulso = Time.time + enfriamientoPulso;
-        var go = new GameObject("PulsoDiagnostico");
-        go.transform.position = transform.position + Vector3.up * 0.5f;
-        go.AddComponent<PulsoDiagnostico>();
+        if (pulso == null) return;
+        pulso.gameObject.SetActive(false);
+        pulso.transform.position = transform.position + Vector3.up * 0.5f;
+        pulso.gameObject.SetActive(true);
     }
 }

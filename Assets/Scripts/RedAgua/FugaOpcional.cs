@@ -4,12 +4,11 @@ using UnityEngine;
 public class FugaOpcional : Interactuable
 {
     public float costo = 2f;
-    ParticleSystem agua;
+    [Header("Objetos de la escena")]
+    public ParticleSystem agua;
 
     void Start()
     {
-        agua = EfectosAgua.Chorro(transform, 2.2f, 35, 0.7f, 0.06f, 12f);
-        agua.Play();
         textoAviso = "Sellar fuga  (-" + costo.ToString("0") + " energía)";
         gesto = "Interactuar";
     }

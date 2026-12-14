@@ -10,34 +10,28 @@ public class JuntaDebil : MonoBehaviour
     public bool Reventada { get; private set; }
     public int Veces { get; private set; }
 
-    ParticleSystem chorro, niebla;
-    Light luz;
-    AudioSource sonido;
-
-    void Start()
-    {
-        chorro = EfectosAgua.Chorro(transform, 9f, 250, 0.8f, 0.07f, 8f);
-        niebla = EfectosAgua.Niebla(transform, 0.9f, 10f);
-        niebla.transform.localPosition = Vector3.forward * 1.5f;
-        luz = EfectosAgua.Luz(transform, Vector3.forward * 0.4f, UIEstilo.Rojo, 5f, 0f);
-        sonido = SonidoSintetico.Bucle(transform, SonidoSintetico.Agua, 0f);
-    }
+    [Header("Objetos de la escena")]
+    public ParticleSystem chorro;
+    public ParticleSystem niebla;
+    public Light luz;
+    [Tooltip("Luz roja que viaja por el tubo hasta la junta.")]
+    public Light luzPulso;
+    public AudioSource sonido;
 
     // Pulso rojo que viaja por el tubo (12 m/s) y la revienta al llegar.
     public void LanzarPulso(Vector3 desde) { StartCoroutine(Pulso(desde)); }
 
     IEnumerator Pulso(Vector3 desde)
     {
-        var go = new GameObject("PulsoAriete");
-        var l = EfectosAgua.Luz(go.transform, Vector3.zero, UIEstilo.Rojo, 4f, 9f);
+        luzPulso.enabled = true;
         float largo = Vector3.Distance(desde, transform.position);
         for (float d = 0; d < largo; d += 12f * Time.deltaTime)
         {
-            go.transform.position = Vector3.Lerp(desde, transform.position, d / largo);
-            l.intensity = 7f + Mathf.Sin(Time.time * 40f) * 2f;
+            luzPulso.transform.position = Vector3.Lerp(desde, transform.position, d / largo);
+            luzPulso.intensity = 7f + Mathf.Sin(Time.time * 40f) * 2f;
             yield return null;
         }
-        Destroy(go);
+        luzPulso.enabled = false;
         yield return Reventar();
     }
 

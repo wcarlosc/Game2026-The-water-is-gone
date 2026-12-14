@@ -3,8 +3,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Tramo de tubería. Se dibuja solo a partir de sus puntos (editables en el Inspector)
-// y se llena de cian con un frente de agua que avanza.
+// Tramo de tubería. Su malla está guardada en la escena; al mover los puntos en el editor se redibuja,
+// en el juego no se genera nada.
+// Se llena de cian con un frente de agua que avanza.
 [ExecuteAlways]
 [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
 public class TramoAgua : MonoBehaviour
@@ -16,19 +17,19 @@ public class TramoAgua : MonoBehaviour
 
     readonly List<Vector3> camino = new List<Vector3>();
     readonly List<float> dist = new List<float>();
-    Mesh malla;
+    [SerializeField, HideInInspector] Mesh malla;
     MaterialPropertyBlock bloque;
     Coroutine rutina;
-    Light luzFrente;
+    [Tooltip("Luz que acompaña al frente de agua.")]
+    public Light luzFrente;
     float resalte;
     bool sucio;
 
     public float Largo { get; private set; }
     public bool Lleno => progreso >= 0.999f;
 
-    void OnEnable() { Construir(); }
+    void OnEnable() { Medir(); Aplicar(); }
     void OnValidate() { sucio = true; }
-    void OnDestroy() { if (malla != null) { if (Application.isPlaying) Destroy(malla); else DestroyImmediate(malla); } }
 
     void Update()
     {
@@ -38,6 +39,16 @@ public class TramoAgua : MonoBehaviour
     public void Construir()
     {
         sucio = false;
+        Medir();
+#if UNITY_EDITOR
+        if (!Application.isPlaying && camino.Count > 1) Dibujar();
+#endif
+        Aplicar();
+    }
+
+    // Recorrido suavizado en los codos: sirve para saber por dónde va el agua.
+    void Medir()
+    {
         camino.Clear();
         dist.Clear();
         Largo = 0f;
@@ -58,7 +69,11 @@ public class TramoAgua : MonoBehaviour
         camino.Add(puntos[puntos.Count - 1]);
         dist.Add(0f);
         for (int i = 1; i < camino.Count; i++) { Largo += Vector3.Distance(camino[i - 1], camino[i]); dist.Add(Largo); }
+    }
 
+#if UNITY_EDITOR
+    void Dibujar()
+    {
         const int lados = 10;
         var v = new List<Vector3>();
         var n = new List<Vector3>();
@@ -85,7 +100,17 @@ public class TramoAgua : MonoBehaviour
             for (int k = 0; k < lados; k++)
                 tri.AddRange(new[] { b0 + k, b0 + k + 1, b1 + k, b0 + k + 1, b1 + k + 1, b1 + k });
         }
-        if (malla == null) malla = new Mesh { name = "TramoAgua", hideFlags = HideFlags.DontSave };
+        // Un tubo duplicado estrena malla propia.
+        foreach (var otroTramo in FindObjectsByType<TramoAgua>(FindObjectsInactive.Include))
+            if (otroTramo != this && malla != null && otroTramo.malla == malla) { malla = null; break; }
+        if (malla != null && malla.vertexCount == v.Count)
+        {
+            var antes = malla.vertices;
+            bool igual = true;
+            for (int i = 0; i < antes.Length && igual; i++) igual = (antes[i] - v[i]).sqrMagnitude < 1e-8f;
+            if (igual) { GetComponent<MeshFilter>().sharedMesh = malla; return; }
+        }
+        if (malla == null) malla = new Mesh { name = "Tubo_" + name };
         malla.Clear();
         malla.SetVertices(v);
         malla.SetNormals(n);
@@ -93,8 +118,10 @@ public class TramoAgua : MonoBehaviour
         malla.SetTriangles(tri, 0);
         malla.RecalculateBounds();
         GetComponent<MeshFilter>().sharedMesh = malla;
-        Aplicar();
+        UnityEditor.EditorUtility.SetDirty(this);
+        UnityEditor.EditorUtility.SetDirty(malla);
     }
+#endif
 
     void Aplicar()
     {
@@ -135,13 +162,12 @@ public class TramoAgua : MonoBehaviour
 
     IEnumerator Rutina(float velocidad, float hasta, Action alTerminar)
     {
-        if (luzFrente == null) luzFrente = EfectosAgua.Luz(transform, Vector3.zero, EfectosAgua.Cian, 5f, 5f);
-        luzFrente.enabled = true;
+        if (luzFrente != null) luzFrente.enabled = true;
         float gota = 0f;
         while (Mathf.Abs(progreso - hasta) > 0.0005f)
         {
             progreso = Mathf.MoveTowards(progreso, hasta, velocidad / Mathf.Max(0.1f, Largo) * Time.deltaTime);
-            luzFrente.transform.position = Punto(progreso) + Vector3.up * 0.25f;
+            if (luzFrente != null) luzFrente.transform.position = Punto(progreso) + Vector3.up * 0.25f;
             gota += Time.deltaTime;
             if (gota > 0.22f && hasta > 0f)
             {

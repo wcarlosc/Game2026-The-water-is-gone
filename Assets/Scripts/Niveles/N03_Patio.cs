@@ -12,6 +12,10 @@ public class N03_Patio : MonoBehaviour
     public Regadera[] regaderas;
     [Tooltip("Tapones: T1, T2 y bajo la escalera.")]
     public TapaSaltarina[] tapones;
+    [Tooltip("Tubo de cada tapón, en el mismo orden.")]
+    public TramoAgua[] tubosTapon;
+    [Tooltip("Fuga opcional de cada tubo, en el mismo orden. Gotean los dos tubos que no tienen el tapón.")]
+    public FugaOpcional[] fugas;
 
     [Header("Carrera")]
     public ValvulaSimple llave;
@@ -36,12 +40,15 @@ public class N03_Patio : MonoBehaviour
     bool palancaBajada;
 
     HUDPueblo Hud => HUDPueblo.Instancia;
+    const int Pasos = 5;
 
     void Start()
     {
         Variante = varianteFija >= 0 ? varianteFija : Random.Range(0, 3);
         Mudo = Variante == 0 ? 2 : Variante == 1 ? 0 : 1;
         foreach (var t in tapones) t.Habilitar(false);
+        foreach (var f in fugas) f.gameObject.SetActive(false);
+        foreach (var t in tubosTapon) t.Fijar(0);
         llave.Habilitar(false);
         palanca.Habilitar(false);
         principal.Fijar(0);
@@ -56,12 +63,11 @@ public class N03_Patio : MonoBehaviour
 
     IEnumerator Intro()
     {
+        yield return null;
+        Hud?.Paso(1, Pasos, "Ve al muro del fondo y abre la válvula de prueba con E.", v1.transform);
         yield return new WaitForSeconds(3f);
-        Hud?.Decir("Chaski", "Ya no vuelo, pero opino.", 2f);
-        Hud?.Objetivo("Abre la válvula de prueba en el muro del fondo.");
+        Hud?.Decir("Chaski", "Tres barrios esperan agua. Veamos a cuál no le llega.", 3f);
         yield return new WaitForSeconds(6f);
-        if (!v1.habilitado) yield break;
-        Hud?.Decir("Chaski", "Primero mirar. Luego correr.", 2.4f);
         while (v1.habilitado)
         {
             SonidoSintetico.Sonar(SonidoSintetico.Gota, v1.transform.position, 1f);
@@ -71,7 +77,7 @@ public class N03_Patio : MonoBehaviour
 
     IEnumerator FrenteUno()
     {
-        Hud?.Objetivo("Sigue el agua: mira adónde llega… y adónde no.");
+        Hud?.Paso(2, Pasos, "Observa las tres fuentes del patio: ¿a cuál no le llega el agua?");
         SonidoSintetico.Sonar(SonidoSintetico.Cuerda(392f), v1.transform.position, 1f);
         bool listo = false;
         principal.Llenar(3f, 1f, () => listo = true);
@@ -85,20 +91,36 @@ public class N03_Patio : MonoBehaviour
         }
         yield return new WaitUntil(() => faltan <= 0);
         yield return new WaitForSeconds(1.2f);
-        Hud?.Decir("Chaski", "Tres placas. Dos regaderas. Algo no cuadra.", 3f);
-        Hud?.Objetivo("Un ramal quedó mudo. Pulsa Q para ver la red y quita el tapón.");
+        Hud?.Decir("Chaski", "Una fuente sigue seca. Hay un tapón en su tubería.", 3f);
+        Hud?.Paso(3, Pasos, "Una fuente quedó seca. Ve al tapón marcado y sácalo con E.", tapones[Variante].transform);
         tapones[Variante].Habilitar(true);
+        // Los otros dos tubos sí llevan agua, pero gotean: sellarlos es opcional.
+        for (int i = 0; i < fugas.Length; i++)
+        {
+            if (i == Variante) continue;
+            var fuga = fugas[i];
+            tubosTapon[i].Llenar(3f, 1f, () => fuga.gameObject.SetActive(true));
+        }
+        yield return new WaitForSeconds(4f);
+        Hud?.Decir("Chaski", "Los otros dos tubos gotean. Si te sobra batería, séllalos.", 3f);
     }
 
     IEnumerator Destapado(int k)
     {
+        Hud?.Paso(3, Pasos, "¡Bien! El agua ya va hacia la fuente seca.");
         Hud?.Decir("Illari", "¡Estoy… fresquita!", 2.2f);
+        tubosTapon[k].Llenar(4f);
         ramales[Mudo].Llenar(4f, 1f, () => regaderas[Mudo].Activar());
         yield return new WaitForSeconds(4.5f);
         // Las tres regaderas suenan juntas: do, mi, sol.
         foreach (var r in regaderas) SonidoSintetico.Sonar(SonidoSintetico.Cuerda(r.nota), r.transform.position, 0.9f);
-        Hud?.Decir("Chaski", "La cisterna pierde por el desagüe de la terraza.", 2.8f);
-        Hud?.Objetivo("Abre la llave de la cisterna y baja la palanca de la terraza antes que llegue el agua.");
+        Hud?.Decir("Chaski", "Falta la cisterna, pero su desagüe está abierto. Se cierra con la palanca de la terraza.", 3.4f);
+        PedirLlave();
+    }
+
+    void PedirLlave()
+    {
+        Hud?.Paso(4, Pasos, "Abre la llave de la cisterna. Tendrás " + Mathf.RoundToInt(tiempoAgua) + " segundos para subir a la terraza y bajar la palanca.", llave.transform);
         llave.Habilitar(true);
     }
 
@@ -108,7 +130,8 @@ public class N03_Patio : MonoBehaviour
         palancaBajada = false;
         palanca.Habilitar(true);
         cisterna.Fijar(0f);
-        if (intentos == 1) Hud?.Decir("Chaski", "Corrige: ahora sí, correr.", 1.6f);
+        Hud?.Paso(4, Pasos, "¡Corre! Sube la escalera, salta el hueco y baja la palanca.", palanca.transform);
+        if (intentos == 1) Hud?.Decir("Chaski", "¡Corre con Shift! Sube la escalera y salta el hueco.", 1.8f);
         else if (intentos == 3) Hud?.Decir("Chaski", "El agua no se cansa. Corta por la terraza.", 2f);
         if (CamaraIllari.Instancia != null) CamaraIllari.Instancia.Encuadre(1.2f, 8f);
         for (int i = 0; i < 3; i++)
@@ -119,8 +142,16 @@ public class N03_Patio : MonoBehaviour
         EnCarrera = true;
         bool llego = false;
         cisterna.Llenar(cisterna.Largo / tiempoAgua, 1f, () => llego = true);
-        yield return new WaitUntil(() => llego || palancaBajada);
-        if (palancaBajada && !llego) yield return new WaitUntil(() => llego);
+        for (float queda = tiempoAgua; !llego && !palancaBajada; queda -= Time.deltaTime)
+        {
+            Hud?.ActualizarObjetivo("¡Corre! Sube la escalera, salta el hueco y baja la palanca. Quedan " + Mathf.Max(0, Mathf.CeilToInt(queda)) + " s.");
+            yield return null;
+        }
+        if (palancaBajada && !llego)
+        {
+            Hud?.Paso(4, Pasos, "¡Desagüe cerrado a tiempo! La cisterna se está llenando.");
+            yield return new WaitUntil(() => llego);
+        }
         EnCarrera = false;
         if (CamaraIllari.Instancia != null) CamaraIllari.Instancia.Encuadre(0f, 0f);
 
@@ -128,13 +159,12 @@ public class N03_Patio : MonoBehaviour
 
         // Perder no resta: el agua se escurre y se puede repetir.
         if (desague != null) desague.Play();
-        Hud?.Mensaje("El agua ganó", 1.8f);
+        Hud?.Mensaje("El agua llegó antes que tú", 2.2f);
         palanca.Habilitar(false);
         cisterna.Vaciar(cisterna.Largo / 1.6f);
         yield return new WaitForSeconds(2f);
         if (desague != null) desague.Stop();
-        llave.Habilitar(true);
-        Hud?.Objetivo("Otra vez: abre la llave y corre a la palanca de la terraza.");
+        PedirLlave();
     }
 
     IEnumerator Ganar()
@@ -142,13 +172,12 @@ public class N03_Patio : MonoBehaviour
         Resuelto = true;
         compuerta.Abrir();
         ambiente.Recuperar(3f);
-        Hud?.Objetivo("La compuerta está abierta. Sal por el arco.");
+        Hud?.Paso(5, Pasos, "¡Los tres barrios tienen agua! Sal por el arco abierto.", salida.transform);
         if (intentos == 1) Hud?.Mensaje("¡A la primera!", 2f);
         yield return new WaitForSeconds(2.2f);
         SonidoSintetico.Sonar(SonidoSintetico.Golpe, transform.position, 0.6f, 0.45f);
         if (CamaraIllari.Instancia != null) CamaraIllari.Instancia.Sacudir(0.12f, 0.8f);
         Hud?.Decir("Chaski", "Eso no soy yo.", 2f);
-        Hud?.Decir("Illari", "¿Quién despintó LADERA?", 2.6f);
         salida.Activar();
     }
 }

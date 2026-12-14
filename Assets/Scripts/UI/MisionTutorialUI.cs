@@ -13,9 +13,11 @@ public class MisionTutorialUI : MonoBehaviour
     public static float BloqueoInputHastaTiempoReal { get; private set; }
     public static bool JuegoBloqueadoPorTutorial => PausaActiva || Time.unscaledTime < BloqueoInputHastaTiempoReal;
 
-    GameObject modalRaiz;
-    GameObject botonGuiaObj;
-    Text txtBotonPrincipal;
+    [Header("Objetos de la escena")]
+    public GameObject modalRaiz;
+    public GameObject botonGuiaObj;
+    public Text txtBotonPrincipal;
+
     FichaMisionNivel ficha;
     bool esReapertura;
     float tiempoAperturaReal;
@@ -63,7 +65,7 @@ public class MisionTutorialUI : MonoBehaviour
     void Start()
     {
         CargadorEscenasSeguro.AsegurarEventSystemInputSystem();
-        ConstruirInterfaz();
+        if (modalRaiz == null) ConstruirInterfaz();   // niveles que aún no la tienen en la escena
         AbrirTarjeta(reapertura: false);
     }
 
@@ -125,7 +127,9 @@ public class MisionTutorialUI : MonoBehaviour
         modalRaiz = velo.gameObject;
 
         // Una tarjeta limpia: situación arriba, controles en teclas y un objetivo claro.
-        var tarjeta = UIEstilo.Panel(velo, "Tarjeta", centro, centro, Vector2.zero, new Vector2(1040f, 600f), UIEstilo.TintaFuerte);
+        bool lista = ficha.MostrarTodosLosPasos;
+        float alto = lista ? 660f + ficha.PasosGanar.Length * 32f : 600f;
+        var tarjeta = UIEstilo.Panel(velo, "Tarjeta", centro, centro, Vector2.zero, new Vector2(1040f, alto), UIEstilo.TintaFuerte);
         UIEstilo.Panel(tarjeta, "Franja", arribaIzq, arribaIzq, new Vector2(48f, -46f), new Vector2(8f, 74f), acento);
         UIEstilo.Texto(tarjeta, ficha.EtiquetaFase, arribaIzq, arribaIzq, new Vector2(76f, -42f), new Vector2(900f, 28f), 18, acento, TextAnchor.MiddleLeft, FontStyle.Bold);
         UIEstilo.Texto(tarjeta, ficha.Titulo, arribaIzq, arribaIzq, new Vector2(76f, -70f), new Vector2(900f, 54f), 42, UIEstilo.Crema, TextAnchor.MiddleLeft, FontStyle.Bold);
@@ -143,7 +147,13 @@ public class MisionTutorialUI : MonoBehaviour
             UIEstilo.Texto(fondo, k.Accion, arribaIzq, arribaIzq, new Vector2(178f, -10f), new Vector2(276f, 28f), 21, UIEstilo.Crema, TextAnchor.MiddleLeft, FontStyle.Bold);
             UIEstilo.Texto(fondo, k.Detalle, arribaIzq, arribaIzq, new Vector2(178f, -38f), new Vector2(276f, 46f), 16, UIEstilo.CremaSuave, TextAnchor.UpperLeft);
         }
-        if (ficha.PasosGanar.Length > 0)
+        if (lista)
+        {
+            UIEstilo.Texto(tarjeta, "TU MISIÓN, PASO A PASO", arribaIzq, arribaIzq, new Vector2(48f, -476f), new Vector2(900f, 28f), 18, acento, TextAnchor.MiddleLeft, FontStyle.Bold);
+            for (int i = 0; i < ficha.PasosGanar.Length; i++)
+                UIEstilo.Texto(tarjeta, (i + 1) + ".  " + ficha.PasosGanar[i], arribaIzq, arribaIzq, new Vector2(48f, -510f - i * 32f), new Vector2(944f, 30f), 22, UIEstilo.Crema, TextAnchor.MiddleLeft);
+        }
+        else if (ficha.PasosGanar.Length > 0)
             UIEstilo.Texto(tarjeta, ficha.PasosGanar[0], abajoIzq, abajoIzq, new Vector2(48f, 34f), new Vector2(560f, 64f), 20, UIEstilo.Crema, TextAnchor.MiddleLeft);
 
         var b = UIEstilo.Boton(tarjeta, "Empezar", abajoDer, abajoDer, new Vector2(-48f, 36f), new Vector2(300f, 62f), acento, UIEstilo.TintaFuerte, CerrarTarjeta);

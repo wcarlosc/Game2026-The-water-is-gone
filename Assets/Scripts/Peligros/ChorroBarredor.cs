@@ -7,20 +7,14 @@ public class ChorroBarredor : MonoBehaviour
     public bool activo = true;
     public LayerMask tapan = ~0;
 
-    ParticleSystem chorro;
-    AudioSource sonido;
+    [Header("Objetos de la escena")]
+    public AudioSource sonido;
+
     Quaternion base0;
 
     void Start()
     {
         base0 = transform.localRotation;
-        chorro = EfectosAgua.Chorro(transform, 10f, 270, 0.75f, 0.07f, 4f);
-        chorro.Play();
-        var niebla = EfectosAgua.Niebla(transform, 0.6f, 6f, 0.12f);
-        niebla.transform.localPosition = Vector3.forward * 3f;
-        niebla.Play();
-        niebla.transform.SetParent(chorro.transform, true);
-        sonido = SonidoSintetico.Bucle(transform, SonidoSintetico.Agua, 0.5f);
     }
 
     public void Apagar()

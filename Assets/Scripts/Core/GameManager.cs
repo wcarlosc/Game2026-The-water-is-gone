@@ -11,6 +11,7 @@ public class GameManager : MonoBehaviour
     {
         get
         {
+            if (instancia == null) instancia = FindAnyObjectByType<GameManager>();
             if (instancia == null)
             {
                 var go = new GameObject("GameManager");

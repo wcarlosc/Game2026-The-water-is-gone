@@ -28,6 +28,7 @@ namespace HastaElUltimoBarrio.Dominio
         public bool EsSuperficie3D;
         public FilaControlMision[] Controles;
         public string[] PasosGanar;
+        public bool MostrarTodosLosPasos;   // lista numerada en la tarjeta
     }
 
     // Catalogo declarativo con el minitutorial, controles visuales y ruta secuencial de los 9 niveles.
@@ -96,7 +97,7 @@ namespace HastaElUltimoBarrio.Dominio
                         ClaveEscena = clave,
                         EtiquetaFase = "EL PUEBLO",
                         Titulo = "Nivel 3 · Patio de la central",
-                        SituacionBarrio = "Los planos son viejos: antes de cerrar nada hay que saber qué tubo va adónde. Abre la válvula de prueba y mira por dónde corre el agua.",
+                        SituacionBarrio = "La central reparte agua a tres barrios, uno por cada fuente del patio. A uno no le llega. Encuentra el tapón, quítalo y llena la cisterna.",
                         EsSuperficie3D = true,
                         Controles = new[]
                         {
@@ -107,8 +108,13 @@ namespace HastaElUltimoBarrio.Dominio
                         },
                         PasosGanar = new[]
                         {
-                            "Sigue el agua, encuentra el ramal mudo y gánale la carrera al frente."
-                        }
+                            "Abre la válvula de prueba, en el muro del fondo.",
+                            "Mira cuál de las tres fuentes queda seca.",
+                            "Saca el tapón que bloquea ese tubo.",
+                            "Abre la llave de la cisterna y corre a bajar la palanca de la terraza.",
+                            "Sal por el arco que se abre."
+                        },
+                        MostrarTodosLosPasos = true
                     };
 
                 case "LVL_04_CalleFuga":
@@ -117,19 +123,23 @@ namespace HastaElUltimoBarrio.Dominio
                         ClaveEscena = clave,
                         EtiquetaFase = "EL PUEBLO",
                         Titulo = "Nivel 4 · Calle de la fuga",
-                        SituacionBarrio = "La tubería principal está partida y la calle es un río. Para repararla hay que aislarla: cerrar a ambos lados y abrir un desvío.",
+                        SituacionBarrio = "La tubería principal se rompió y la calle es un río. Corta el agua a ambos lados de la rotura y mándala por otro camino.",
                         EsSuperficie3D = true,
                         Controles = new[]
                         {
                             new FilaControlMision("E", "Agarrar válvula", "E de nuevo para soltar."),
                             new FilaControlMision("A / D", "Cerrar / abrir", "Deprisa sube la tensión."),
                             new FilaControlMision("SHIFT", "Girar suave", "Sin golpe de ariete."),
-                            new FilaControlMision("E", "Argollas", "Agárrate cuando la corriente apriete.")
+                            new FilaControlMision("ESPACIO", "Saltar bidones", "Y con E te agarras a las argollas.")
                         },
                         PasosGanar = new[]
                         {
-                            "Cierra A (arriba) y B (abajo). Después abre el desvío C."
-                        }
+                            "Cierra la válvula B, abajo en el muro izquierdo.",
+                            "Sube contra la corriente y cierra la válvula A, al final de la calle.",
+                            "Abre la válvula C, a media calle: es el desvío.",
+                            "Sal por el callejón de arriba."
+                        },
+                        MostrarTodosLosPasos = true
                     };
 
                 case "LVL_05_ImpulsionLadera":

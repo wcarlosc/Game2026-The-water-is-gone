@@ -6,16 +6,16 @@ public class PulsoDiagnostico : MonoBehaviour
 {
     const float Radio = 18f, Crecer = 1.2f, Ver = 6f;
 
-    IEnumerator Start()
+    [Header("Objetos de la escena")]
+    public Light luz;
+    public LineRenderer linea;
+
+    void OnEnable() { StartCoroutine(Onda()); }
+
+    IEnumerator Onda()
     {
         SonidoSintetico.Sonar(SonidoSintetico.Campana, transform.position, 0.5f, 1.5f);
-        var luz = EfectosAgua.Luz(transform, Vector3.zero, EfectosAgua.Cian, 1f, 8f);
-        var linea = gameObject.AddComponent<LineRenderer>();
-        linea.sharedMaterial = Resources.Load<Material>("Pueblo/M_Mota");
-        linea.loop = true;
-        linea.positionCount = 64;
-        linea.useWorldSpace = true;
-        linea.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        linea.enabled = luz.enabled = true;
 
         for (float t = 0; t < Crecer; t += Time.deltaTime)
         {
@@ -45,6 +45,6 @@ public class PulsoDiagnostico : MonoBehaviour
         }
         foreach (var tr in tramos) if (tr != null) tr.Resaltar(0f);
         foreach (var x in Interactuable.Todos) x.Destacar(false);
-        Destroy(gameObject);
+        gameObject.SetActive(false);
     }
 }
