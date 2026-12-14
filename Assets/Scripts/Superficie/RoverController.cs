@@ -45,6 +45,20 @@ public class RoverController : MonoBehaviour
         puntoReaparicion = transform.position;
     }
 
+    void Start()
+    {
+        if (GestorRedSuperficie.Instancia == null)
+        {
+            var meta = GameObject.FindGameObjectWithTag("Finish");
+            if (meta != null)
+            {
+                var ind = IndicadorObjetivo3D.Adjuntar(meta.transform, 2.4f);
+                if (ind != null)
+                    ind.Configurar("META ▶", new Color(0.15f, 0.92f, 0.85f), true, true);
+            }
+        }
+    }
+
     static void LimpiarStaticRecursivo(GameObject raiz)
     {
         if (raiz == null) return;

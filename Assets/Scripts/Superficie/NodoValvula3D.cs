@@ -21,6 +21,8 @@ public class NodoValvula3D : MonoBehaviour
     public float AperturaActual { get; private set; }
     public bool EsAristaRota { get; private set; }
 
+    IndicadorObjetivo3D indicador;
+
     public string ObtenerEtiquetaAccion()
     {
         if (EsAristaRota)
@@ -73,5 +75,26 @@ public class NodoValvula3D : MonoBehaviour
                 if (r != null) r.sharedMaterial = mat;
             }
         }
+
+        if (Application.isPlaying)
+        {
+            if (esRota && AperturaActual > 0.01f)
+                ActualizarIndicador("! CERRAR FUGA [E]", new Color(1f, 0.25f, 0.18f), true);
+            else if (esRota)
+                ActualizarIndicador("FUGA CERRADA ✓", new Color(0.22f, 0.85f, 0.48f), false);
+            else if (!aristaActiva)
+                ActualizarIndicador($"ABRIR {nombreVisible} [E]", new Color(1f, 0.68f, 0.12f), true);
+            else
+                ActualizarIndicador($"{nombreVisible} ({Mathf.RoundToInt(AperturaActual * 100f)}%)", new Color(0.18f, 0.85f, 0.95f), false);
+        }
+    }
+
+    public void ActualizarIndicador(string etiqueta, Color color, bool pulsante)
+    {
+        if (!Application.isPlaying) return;
+        if (indicador == null)
+            indicador = IndicadorObjetivo3D.Adjuntar(transform, 2.55f);
+        if (indicador != null)
+            indicador.Configurar(etiqueta, color, pulsante, true);
     }
 }
