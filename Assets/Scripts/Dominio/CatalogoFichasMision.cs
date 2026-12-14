@@ -31,7 +31,7 @@ namespace HastaElUltimoBarrio.Dominio
         public bool MostrarTodosLosPasos;   // lista numerada en la tarjeta
     }
 
-    // Catalogo declarativo con el minitutorial, controles visuales y ruta secuencial de los 9 niveles.
+    // Catalogo declarativo con el minitutorial, controles visuales y ruta secuencial de los 10 escenarios (Menu + 9 niveles).
     public static class CatalogoFichasMision
     {
         static readonly string[] OrdenEscenas =
@@ -41,6 +41,8 @@ namespace HastaElUltimoBarrio.Dominio
             "LVL_02_TunelPresion",
             "LVL_03_PatioCentral",
             "LVL_04_CalleFuga",
+            "LVL_05_ImpulsionLadera",
+            "LVL_06_CamaraRefugioPuente",
             "LVL_07_AislamientoFuga",
             "LVL_08_DepositoRegulacion",
             "LVL_09_PlazaControlEquidad"
@@ -280,18 +282,6 @@ namespace HastaElUltimoBarrio.Dominio
                     ("Nivel 2 · Túnel de Presión",
                      "El conducto presenta desniveles en zigzag con zonas estrechas. Aprovecha las plataformas seguras para guardar tu punto de reaparición.",
                      "Recoge las baterías ámbar del recorrido para iniciar el siguiente tramo con reserva adicional.")
-                },
-                {
-                    "LVL_05_ImpulsionLadera",
-                    ("Nivel 5 · Impulsión hacia Ladera",
-                     "La tubería asciende hacia las terrazas altas enfrentando rejillas móviles y mayor exigencia de combustible entre plataformas.",
-                     "Apóyate en cada plataforma segura para estabilizar el dron y ahorrar batería.")
-                },
-                {
-                    "LVL_06_CamaraRefugioPuente",
-                    ("Nivel 6 · Cámara Refugio-Puente",
-                     "Último tramo subterráneo antes de salir a superficie. Supera los obstáculos sincronizados para conectar la consola SCADA exterior.",
-                     "Completa la cámara final para tomar el control del Rover SCADA en Nivel 7.")
                 }
             };
 

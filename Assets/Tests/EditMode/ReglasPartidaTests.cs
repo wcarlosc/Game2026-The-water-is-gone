@@ -121,7 +121,7 @@ namespace HastaElUltimoBarrio.Tests.EditMode
         }
 
         [Test]
-        public void CatalogoFichasMision_SieteNivelesYRutaSecuencialEstanCompletos()
+        public void CatalogoFichasMision_NueveNivelesYRutaSecuencialEstanCompletos()
         {
             string[] niveles =
             {
@@ -129,6 +129,8 @@ namespace HastaElUltimoBarrio.Tests.EditMode
                 "LVL_02_TunelPresion",
                 "LVL_03_PatioCentral",
                 "LVL_04_CalleFuga",
+                "LVL_05_ImpulsionLadera",
+                "LVL_06_CamaraRefugioPuente",
                 "LVL_07_AislamientoFuga",
                 "LVL_08_DepositoRegulacion",
                 "LVL_09_PlazaControlEquidad"
@@ -154,7 +156,9 @@ namespace HastaElUltimoBarrio.Tests.EditMode
             Assert.AreEqual("LVL_02_TunelPresion", CatalogoFichasMision.ObtenerSiguienteEscenaPorDefecto("LVL_01_GaleriaCaptacion"));
             Assert.AreEqual("LVL_03_PatioCentral", CatalogoFichasMision.ObtenerSiguienteEscenaPorDefecto("LVL_02_TunelPresion"));
             Assert.AreEqual("LVL_04_CalleFuga", CatalogoFichasMision.ObtenerSiguienteEscenaPorDefecto("LVL_03_PatioCentral"));
-            Assert.AreEqual("LVL_07_AislamientoFuga", CatalogoFichasMision.ObtenerSiguienteEscenaPorDefecto("LVL_04_CalleFuga"));
+            Assert.AreEqual("LVL_05_ImpulsionLadera", CatalogoFichasMision.ObtenerSiguienteEscenaPorDefecto("LVL_04_CalleFuga"));
+            Assert.AreEqual("LVL_06_CamaraRefugioPuente", CatalogoFichasMision.ObtenerSiguienteEscenaPorDefecto("LVL_05_ImpulsionLadera"));
+            Assert.AreEqual("LVL_07_AislamientoFuga", CatalogoFichasMision.ObtenerSiguienteEscenaPorDefecto("LVL_06_CamaraRefugioPuente"));
             Assert.AreEqual("LVL_08_DepositoRegulacion", CatalogoFichasMision.ObtenerSiguienteEscenaPorDefecto("LVL_07_AislamientoFuga"));
             Assert.AreEqual("LVL_09_PlazaControlEquidad", CatalogoFichasMision.ObtenerSiguienteEscenaPorDefecto("LVL_08_DepositoRegulacion"));
             Assert.AreEqual("MenuPrincipal", CatalogoFichasMision.ObtenerSiguienteEscenaPorDefecto("LVL_09_PlazaControlEquidad"));
