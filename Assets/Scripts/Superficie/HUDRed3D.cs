@@ -284,20 +284,39 @@ public class HUDRed3D : MonoBehaviour
             }
         }
 
-        if (txtMensaje != null && txtMensaje.text.Length > 0)
+        if (txtMensaje != null)
         {
             float resto = mensajeHasta - Time.time;
-            float alfa = Mathf.Clamp01(resto / 0.6f);
-            var c = txtMensaje.color;
-            c.a = alfa;
-            txtMensaje.color = c;
-            if (bannerMisionImg != null)
+            if (resto > 0f && txtMensaje.text.Length > 0)
             {
-                var cb = PanelOscuro;
-                cb.a = PanelOscuro.a * alfa;
-                bannerMisionImg.color = cb;
+                float alfa = Mathf.Clamp01(resto / 0.6f);
+                var c = txtMensaje.color;
+                c.a = alfa;
+                txtMensaje.color = c;
+                if (bannerMisionImg != null)
+                {
+                    var cb = PanelOscuro;
+                    cb.a = PanelOscuro.a * alfa;
+                    bannerMisionImg.color = cb;
+                }
             }
-            if (resto <= 0f)
+            else if (gestor != null && !panelResultado.activeSelf)
+            {
+                string guia = gestor.ObtenerGuiaPasoActual();
+                if (!string.IsNullOrEmpty(guia))
+                {
+                    if (bannerMision != null && !bannerMision.activeSelf) bannerMision.SetActive(true);
+                    if (bannerMisionImg != null) bannerMisionImg.color = PanelOscuro;
+                    txtMensaje.text = guia;
+                    txtMensaje.color = Color.white;
+                }
+                else
+                {
+                    txtMensaje.text = "";
+                    if (bannerMision != null) bannerMision.SetActive(false);
+                }
+            }
+            else if (txtMensaje.text.Length > 0)
             {
                 txtMensaje.text = "";
                 if (bannerMision != null) bannerMision.SetActive(false);

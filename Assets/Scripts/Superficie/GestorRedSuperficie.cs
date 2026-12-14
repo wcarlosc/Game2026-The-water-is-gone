@@ -43,6 +43,7 @@ public class GestorRedSuperficie : MonoBehaviour
 
     readonly Dictionary<string, float> aperturasSimuladas = new Dictionary<string, float>();
     readonly Dictionary<string, NodoValvula3D> mapaValvulas = new Dictionary<string, NodoValvula3D>();
+    IndicadorObjetivo3D indicadorMeta;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ReiniciarEstatico()
@@ -66,6 +67,10 @@ public class GestorRedSuperficie : MonoBehaviour
             if (v != null && !string.IsNullOrEmpty(v.aristaId))
                 mapaValvulas[v.aristaId] = v;
         }
+
+        var meta = GameObject.FindGameObjectWithTag("Finish");
+        if (meta != null)
+            indicadorMeta = IndicadorObjetivo3D.Adjuntar(meta.transform, 2.4f);
 
         EvaluarYNotificar(real: true);
     }
@@ -283,13 +288,140 @@ public class GestorRedSuperficie : MonoBehaviour
             : Grafo.SimularQuePasariaSi(caudalFuente, aperturasSimuladas);
 
         var activas = new HashSet<string>(ResultadoReal.AristasActivasIds);
+        var sectoresPorDestino = new Dictionary<string, EstadoSector>();
+        foreach (var s in ResultadoReal.Sectores)
+            sectoresPorDestino[s.Id] = s;
+
         foreach (var a in Grafo.Aristas)
         {
             if (mapaValvulas.TryGetValue(a.Id, out var nodo))
+            {
                 nodo.AplicarEstadoVisual(a.Apertura, activas.Contains(a.Id), a.Rota);
+                ActualizarIndicadorValvula(a, nodo, sectoresPorDestino);
+            }
         }
 
+        ActualizarIndicadorMeta();
         EstadoActualizado?.Invoke();
+    }
+
+    void ActualizarIndicadorValvula(
+        AristaHidraulica a,
+        NodoValvula3D nodo,
+        IReadOnlyDictionary<string, EstadoSector> sectoresPorDestino)
+    {
+        Color rojo = new Color(1f, 0.25f, 0.18f);
+        Color ambar = new Color(1f, 0.68f, 0.12f);
+        Color verde = new Color(0.22f, 0.85f, 0.48f);
+        Color cian = new Color(0.18f, 0.85f, 0.95f);
+
+        int pct = Mathf.RoundToInt(a.Apertura * 100f);
+
+        if (a.Rota)
+        {
+            if (a.Apertura > 0.01f)
+                nodo.ActualizarIndicador("1. CERRAR FUGA [E]", rojo, true);
+            else
+                nodo.ActualizarIndicador("FUGA CERRADA ✓", verde, false);
+            return;
+        }
+
+        if (modoEscenario == ModoRedSuperficie.Nivel07_AislamientoFuga && a.Id == "V3_Salud" && a.Apertura < 0.01f)
+        {
+            nodo.ActualizarIndicador("2. ABRIR SALUD [E]", ambar, true);
+            return;
+        }
+
+        if (modoEscenario == ModoRedSuperficie.Nivel08_DepositoRegulacion)
+        {
+            if (a.Id == "V1_Mercado")
+            {
+                if (!ResultadoReal.TodosAbastecidos && a.Apertura > 0.45f)
+                    nodo.ActualizarIndicador("BAJAR MERCADO A 40% [E]", ambar, true);
+                else
+                    nodo.ActualizarIndicador($"MERCADO: {pct}% ✓", verde, false);
+                return;
+            }
+            if (a.Id == "V5_Ladera")
+            {
+                if (!ResultadoReal.TodosAbastecidos && a.Apertura < 0.95f)
+                    nodo.ActualizarIndicador("SUBIR LADERA A 100% [E]", ambar, true);
+                else
+                    nodo.ActualizarIndicador($"LADERA: {pct}% ✓", verde, false);
+                return;
+            }
+        }
+
+        if (sectoresPorDestino.TryGetValue(a.DestinoId, out var sec))
+        {
+            if (!sec.Abastecido)
+                nodo.ActualizarIndicador($"{sec.Nombre} ({pct}%) [E]", ambar, true);
+            else
+                nodo.ActualizarIndicador($"{sec.Nombre} ({pct}%) ✓", verde, false);
+            return;
+        }
+
+        nodo.ActualizarIndicador($"{nodo.nombreVisible} ({pct}%)", cian, false);
+    }
+
+    void ActualizarIndicadorMeta()
+    {
+        if (indicadorMeta == null || ResultadoReal == null) return;
+
+        if (RedEquilibradaConfirmada)
+        {
+            indicadorMeta.Configurar("¡META LISTA! VEN AQUÍ", new Color(0.15f, 0.92f, 0.85f), true, true);
+        }
+        else if (!ResultadoReal.FugaActivaDetectada && ResultadoReal.TodosAbastecidos)
+        {
+            indicadorMeta.Configurar("PULSA [P] PARA ACTIVAR META", new Color(1f, 0.68f, 0.12f), true, true);
+        }
+        else
+        {
+            indicadorMeta.Configurar("META (RESUELVE LA RED)", new Color(0.55f, 0.62f, 0.70f), false, true);
+        }
+    }
+
+    public string ObtenerGuiaPasoActual()
+    {
+        if (ResultadoReal == null || Grafo == null) return string.Empty;
+
+        if (RedEquilibradaConfirmada)
+        {
+            return modoEscenario == ModoRedSuperficie.Nivel09_PlazaControlEquidad
+                ? "PASO 4/4: ¡Lavadero activo! Ve a la META CIAN en el sureste."
+                : "¡RED LISTA! Conduce el Rover hacia la META CIAN para avanzar.";
+        }
+
+        if (modoEscenario == ModoRedSuperficie.Nivel07_AislamientoFuga)
+        {
+            if (ResultadoReal.FugaActivaDetectada)
+                return "PASO 1/3: Ve a la válvula ROJA (Noroeste) y cierra la fuga con [E].";
+            var vSalud = Grafo.ObtenerArista("V3_Salud");
+            if (vSalud != null && vSalud.Apertura < 0.01f)
+                return "PASO 2/3: Ve a la válvula ÁMBAR (Este) y abre el Centro de Salud con [E].";
+            if (ResultadoReal.TodosAbastecidos)
+                return "PASO 3/3: ¡5/5 sectores cubiertos! Pulsa [P] para confirmar presurización.";
+            return "PASO 2/3: Ajusta las válvulas hasta cubrir 5/5 sectores y pulsa [P].";
+        }
+
+        if (modoEscenario == ModoRedSuperficie.Nivel08_DepositoRegulacion)
+        {
+            if (ResultadoReal.TodosAbastecidos)
+                return "PASO 3/3: ¡Equilibrio altitudinal listo! Pulsa [P] para confirmar.";
+            var vMercado = Grafo.ObtenerArista("V1_Mercado");
+            if (vMercado != null && vMercado.Apertura > 0.45f)
+                return "PASO 1/3: Ve a Mercado (Suroeste) y baja su válvula a 40% pulsando [E].";
+            return "PASO 2/3: Ve a Ladera (Noreste) y abre su válvula al 100% pulsando [E].";
+        }
+
+        if (ResultadoReal.FugaActivaDetectada)
+            return "PASO 1/4: Ve al Noroeste y cierra la válvula ROJA de fuga con [E].";
+        if (ResultadoReal.TodosAbastecidos)
+            return "PASO 3/4: ¡5/5 barrios en verde! Pulsa [P] para activar el lavadero comunitario.";
+        if (ModoSimulacionActivo)
+            return "PASO 2/4: Ajusta [- / +] en el panel hasta poner los 5 barrios en verde y pulsa «Aplicar a Red».";
+        return "PASO 2/4: Pulsa [Q] para simular el reparto equitativo y pon los 5 barrios en verde.";
     }
 
     void ActualizarIndicadorSalida(bool lista)
