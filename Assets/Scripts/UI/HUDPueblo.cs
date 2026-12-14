@@ -3,26 +3,28 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-// HUD de los niveles del pueblo: objetivo, batería, choques, diálogos, aviso [E], válvula y resultado.
+// HUD de los niveles del pueblo (sus paneles están en la escena, en HUD/HUD_Pueblo): objetivo, batería, choques, diálogos, aviso [E], válvula y resultado.
 public class HUDPueblo : MonoBehaviour
 {
     public static HUDPueblo Instancia { get; private set; }
 
     LevelManager lm;
-    RectTransform raiz, relleno, aviso, dialogo, valvula;
-    Text txtObjetivo, txtEnergia, txtPuntaje, txtAviso, txtNombre, txtDialogo, txtMensaje, txtResultado, txtValvula;
-    Image imgRelleno, imgDialogoChip, anilloApertura, anilloTension, velo, iris;
-    Image[] puntos;
-    CanvasGroup gDialogo, gObjetivo, gResultado, gMensaje, gAviso, gPagina;
-    Text txtPaginaT, txtPagina;
+    Transform destino;
+    [Header("Objetos de la escena")]
+    [SerializeField] Canvas lienzo;
+    [SerializeField] RectTransform relleno, aviso, valvula, marca;
+    [SerializeField] Text txtMarca, txtMision, txtObjetivo, txtEnergia, txtPuntaje, txtAviso, txtNombre, txtDialogo, txtMensaje, txtResultado, txtValvula;
+    [SerializeField] Image imgRelleno, imgDialogoChip, anilloApertura, anilloTension, velo, iris;
+    [SerializeField] Image[] puntos;
+    [SerializeField] CanvasGroup gDialogo, gObjetivo, gResultado, gMensaje, gAviso, gPagina;
+    [SerializeField] Text txtPaginaT, txtPagina;
     readonly Queue<(string, string, float)> cola = new Queue<(string, string, float)>();
     bool hablando;
     float mensajeHasta, valvulaHasta, paginaHasta, irisObj = 1f, irisAct = 0f;
     Vector3 avisoMundo, valvulaMundo;
     bool hayAviso;
-    Canvas lienzo;
 
-    void Awake() { Instancia = this; Construir(); }
+    void Awake() { Instancia = this; iris.enabled = true; }
     void OnDestroy()
     {
         if (Instancia == this) Instancia = null;
@@ -39,95 +41,19 @@ public class HUDPueblo : MonoBehaviour
         Titulo(lm.nombreNivel);
     }
 
-    CanvasGroup Grupo(RectTransform r, float a) { var g = r.gameObject.AddComponent<CanvasGroup>(); g.alpha = a; g.blocksRaycasts = false; return g; }
-
-    void Construir()
-    {
-        lienzo = UIEstilo.Lienzo(transform, "HUD_Pueblo", 12);
-        var t = lienzo.transform;
-        raiz = (RectTransform)t;
-        Vector2 TL = new Vector2(0, 1), C = Vector2.one * 0.5f, B = new Vector2(0.5f, 0), TR = Vector2.one;
-
-        // Objetivo
-        var po = UIEstilo.Panel(t, "Objetivo", TL, TL, new Vector2(36, -34), new Vector2(520, 96), UIEstilo.Tinta);
-        gObjetivo = Grupo(po, 1);
-        UIEstilo.Panel(po, "Marca", TL, TL, new Vector2(18, -20), new Vector2(8, 56), UIEstilo.Ambar);
-        UIEstilo.Texto(po, "MISIÓN", TL, TL, new Vector2(42, -10), new Vector2(300, 26), 17, UIEstilo.Ambar, TextAnchor.MiddleLeft, FontStyle.Bold);
-        txtObjetivo = UIEstilo.Texto(po, "", TL, TL, new Vector2(42, -34), new Vector2(460, 54), 21, UIEstilo.Crema, TextAnchor.UpperLeft);
-
-        // Batería, puntaje y choques
-        var pe = UIEstilo.Panel(t, "Estado", TR, TR, new Vector2(-36, -34), new Vector2(330, 96), UIEstilo.Tinta);
-        UIEstilo.Texto(pe, "BATERÍA", TL, TL, new Vector2(22, -10), new Vector2(160, 26), 17, UIEstilo.CremaSuave, TextAnchor.MiddleLeft, FontStyle.Bold);
-        txtEnergia = UIEstilo.Texto(pe, "", TR, TR, new Vector2(-22, -8), new Vector2(120, 28), 24, UIEstilo.Ambar, TextAnchor.MiddleRight, FontStyle.Bold);
-        var fondo = UIEstilo.Panel(pe, "Fondo", TL, TL, new Vector2(22, -40), new Vector2(286, 14), new Color(1, 1, 1, 0.13f));
-        relleno = UIEstilo.Panel(fondo, "Relleno", TL, TL, Vector2.zero, new Vector2(286, 14), UIEstilo.Ambar);
-        imgRelleno = relleno.GetComponent<Image>();
-        foreach (var im in new[] { fondo.GetComponent<Image>(), imgRelleno }) im.pixelsPerUnitMultiplier = 3.4f;
-        puntos = new Image[5];
-        for (int i = 0; i < 5; i++)
-            puntos[i] = UIEstilo.Panel(pe, "Vida" + i, TL, TL, new Vector2(22 + i * 24, -66), new Vector2(16, 16), UIEstilo.Cian, UIEstilo.Circulo).GetComponent<Image>();
-        txtPuntaje = UIEstilo.Texto(pe, "100", TR, TR, new Vector2(-22, -60), new Vector2(140, 28), 22, UIEstilo.Crema, TextAnchor.MiddleRight, FontStyle.Bold);
-
-        // Aviso [E]
-        aviso = UIEstilo.Panel(t, "Aviso", Vector2.zero, B, Vector2.zero, new Vector2(300, 50), UIEstilo.Tinta);
-        gAviso = Grupo(aviso, 0);
-        var tecla = UIEstilo.Panel(aviso, "Tecla", new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(8, 0), new Vector2(36, 36), UIEstilo.Ambar);
-        tecla.GetComponent<Image>().pixelsPerUnitMultiplier = 2.2f;
-        var te = UIEstilo.Texto(tecla, "E", C, C, Vector2.zero, new Vector2(36, 36), 22, UIEstilo.TintaFuerte, TextAnchor.MiddleCenter, FontStyle.Bold);
-        UIEstilo.Estirar(te.rectTransform);
-        txtAviso = UIEstilo.Texto(aviso, "", new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(56, 0), new Vector2(236, 40), 21, UIEstilo.Crema, TextAnchor.MiddleLeft);
-
-        // Diálogo
-        dialogo = UIEstilo.Panel(t, "Dialogo", B, B, new Vector2(0, 64), new Vector2(860, 104), UIEstilo.TintaFuerte);
-        gDialogo = Grupo(dialogo, 0);
-        var chip = UIEstilo.Panel(dialogo, "Chip", TL, new Vector2(0, 0.5f), new Vector2(30, 0), new Vector2(130, 40), UIEstilo.Cian);
-        imgDialogoChip = chip.GetComponent<Image>();
-        imgDialogoChip.pixelsPerUnitMultiplier = 1.6f;
-        txtNombre = UIEstilo.Texto(chip, "", C, C, Vector2.zero, new Vector2(130, 40), 21, UIEstilo.TintaFuerte, TextAnchor.MiddleCenter, FontStyle.Bold);
-        UIEstilo.Estirar(txtNombre.rectTransform);
-        txtDialogo = UIEstilo.Texto(dialogo, "", C, C, new Vector2(0, -6), new Vector2(800, 80), 29, UIEstilo.Crema, TextAnchor.MiddleCenter);
-
-        // Mensaje central
-        var rm = UIEstilo.Panel(t, "Mensaje", new Vector2(0.5f, 0.74f), C, Vector2.zero, new Vector2(1200, 130), Color.clear);
-        gMensaje = Grupo(rm, 0);
-        txtMensaje = UIEstilo.Texto(rm, "", C, C, Vector2.zero, new Vector2(1200, 130), 46, UIEstilo.Crema, TextAnchor.MiddleCenter, FontStyle.Bold);
-        UIEstilo.Sombra(txtMensaje);
-
-        // Válvula
-        valvula = UIEstilo.Panel(t, "Valvula", Vector2.zero, C, Vector2.zero, new Vector2(190, 190), new Color(0, 0, 0, 0.35f), UIEstilo.Circulo);
-        Image Aro(string n, float tam, Color c)
-        {
-            var im = UIEstilo.Panel(valvula, n, C, C, Vector2.zero, new Vector2(tam, tam), c, UIEstilo.Anillo).GetComponent<Image>();
-            im.type = Image.Type.Filled; im.fillMethod = Image.FillMethod.Radial360; im.fillOrigin = 2; im.fillClockwise = true;
-            return im;
-        }
-        Aro("Base", 190, new Color(1, 1, 1, 0.16f));
-        anilloApertura = Aro("Apertura", 190, UIEstilo.Cian);
-        anilloTension = Aro("Tension", 240, UIEstilo.Rojo);
-        txtValvula = UIEstilo.Texto(valvula, "", C, C, Vector2.zero, new Vector2(180, 60), 34, UIEstilo.Crema, TextAnchor.MiddleCenter, FontStyle.Bold);
-        var ayuda = UIEstilo.Texto(valvula, "A cerrar · D abrir\nShift = suave · E soltar", new Vector2(0.5f, 0), new Vector2(0.5f, 1), new Vector2(0, -34), new Vector2(360, 60), 20, UIEstilo.Crema, TextAnchor.UpperCenter);
-        UIEstilo.Sombra(ayuda);
-        valvula.gameObject.SetActive(false);
-
-        // Página
-        var pp = UIEstilo.Panel(t, "Pagina", C, C, Vector2.zero, new Vector2(620, 330), new Color(0.95f, 0.89f, 0.76f, 0.98f));
-        gPagina = Grupo(pp, 0);
-        txtPaginaT = UIEstilo.Texto(pp, "", new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -30), new Vector2(540, 46), 32, new Color(0.35f, 0.2f, 0.1f), TextAnchor.MiddleCenter, FontStyle.Bold);
-        txtPagina = UIEstilo.Texto(pp, "", C, C, new Vector2(0, -22), new Vector2(520, 210), 25, new Color(0.25f, 0.17f, 0.1f), TextAnchor.MiddleCenter, FontStyle.Italic);
-
-        // Iris y resultado
-        iris = UIEstilo.Panel(t, "Iris", C, C, Vector2.zero, new Vector2(4000, 4000), new Color(0.02f, 0.04f, 0.05f, 1f), UIEstilo.Circulo).GetComponent<Image>();
-        velo = UIEstilo.Panel(t, "Velo", C, C, Vector2.zero, Vector2.zero, new Color(0.02f, 0.05f, 0.07f, 0f), UIEstilo.Degradado).GetComponent<Image>();
-        velo.sprite = null;
-        UIEstilo.Estirar(velo.rectTransform);
-        var pr = UIEstilo.Panel(t, "Resultado", C, C, Vector2.zero, new Vector2(760, 420), UIEstilo.TintaFuerte);
-        gResultado = Grupo(pr, 0);
-        UIEstilo.Panel(pr, "Marca", new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -26), new Vector2(90, 8), UIEstilo.Ambar);
-        txtResultado = UIEstilo.Texto(pr, "", C, C, new Vector2(0, -6), new Vector2(680, 340), 32, UIEstilo.Crema, TextAnchor.MiddleCenter);
-    }
-
     // ---------------- API ----------------
     public void Objetivo(string t) { txtObjetivo.text = t; StartCoroutine(Pulso(gObjetivo.transform)); }
+
+    // Paso numerado de la misión. El destino (opcional) se señala en pantalla con su distancia.
+    public void Paso(int n, int total, string t, Transform haciaDonde = null)
+    {
+        txtMision.text = "MISIÓN · PASO " + n + " DE " + total;
+        destino = haciaDonde;
+        Objetivo(t);
+    }
+
+    // Cambia el texto sin animarlo (cuenta atrás).
+    public void ActualizarObjetivo(string t) { if (txtObjetivo.text != t) txtObjetivo.text = t; }
 
     public void Titulo(string t) { Mensaje(t, 3.2f); }
 
@@ -265,8 +191,32 @@ public class HUDPueblo : MonoBehaviour
         for (int i = 0; i < puntos.Length; i++) puntos[i].color = i < lm.choquesParaReiniciar - lm.Choques ? UIEstilo.Cian : new Color(1, 1, 1, 0.15f);
     }
 
+    void SeguirDestino()
+    {
+        var cam = Camera.main;
+        var i = IllariController.Instancia;
+        bool ver = destino != null && cam != null && i != null && (lm == null || !lm.Terminado) && !valvula.gameObject.activeSelf;
+        float d = ver ? Vector3.Distance(i.transform.position, destino.position) : 0f;
+        ver &= d > 2.2f;   // al llegar ya manda el aviso [E]
+        if (marca.gameObject.activeSelf != ver) marca.gameObject.SetActive(ver);
+        if (!ver) return;
+
+        Vector2 pant = new Vector2(Screen.width, Screen.height) / lienzo.scaleFactor;
+        Vector3 s = cam.WorldToScreenPoint(destino.position + Vector3.up * 0.9f) / lienzo.scaleFactor;
+        Vector2 medio = pant * 0.5f, p = new Vector2(s.x, s.y);
+        bool detras = cam.transform.InverseTransformPoint(destino.position).z <= 0f;
+        if (detras) { p = medio - (p - medio); p.y = 0f; }
+        // Fuera de la pantalla, el marcador se queda en el borde.
+        p.x = Mathf.Clamp(p.x, 70f, pant.x - 70f);
+        p.y = Mathf.Clamp(p.y, 200f, pant.y - 190f);
+        marca.anchoredPosition = p;
+        marca.localScale = Vector3.one * (1f + 0.12f * Mathf.Sin(Time.unscaledTime * 4f));
+        txtMarca.text = Mathf.RoundToInt(d) + " m";
+    }
+
     void LateUpdate()
     {
+        SeguirDestino();
         if (hayAviso) Seguir(aviso, avisoMundo + Vector3.up * 0.35f);
         if (valvula.gameObject.activeSelf && Camera.main != null) Seguir(valvula, valvulaMundo + Camera.main.transform.right * 1.15f);
     }

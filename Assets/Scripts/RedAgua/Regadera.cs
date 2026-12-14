@@ -9,20 +9,22 @@ public class Regadera : MonoBehaviour
     [Tooltip("Planta seca que se endereza cuando llega el agua.")]
     public Transform planta;
     public GameObject arcoiris;
+    [Tooltip("Murmullo continuo del agua. 0 = sin sonido.")]
+    [Range(0f, 1f)] public float volumenAgua = 0.35f;
 
     public bool Activa { get; private set; }
 
-    ParticleSystem agua, niebla;
-    Light luz;
+    [Header("Objetos de la escena")]
+    public ParticleSystem agua;
+    public ParticleSystem niebla;
+    public Light luz;
+    public AudioSource sonido;
+
     float plantaT;
 
     void Start()
     {
         if (boca == null) boca = transform;
-        agua = EfectosAgua.Surtidor(boca, velocidad, 110);
-        niebla = EfectosAgua.Niebla(boca, 0.7f, 7f);
-        niebla.transform.localPosition = Vector3.up * 0.8f;
-        luz = EfectosAgua.Luz(boca, Vector3.up * 0.9f, EfectosAgua.Cian, 5.5f, 0f);
         if (arcoiris != null) arcoiris.SetActive(false);
         if (planta != null) planta.localRotation = Quaternion.Euler(0, planta.localEulerAngles.y, 62f);
     }
@@ -34,7 +36,7 @@ public class Regadera : MonoBehaviour
         agua.Play();
         niebla.Play();
         SonidoSintetico.Sonar(SonidoSintetico.Cuerda(nota), transform.position, 1f);
-        SonidoSintetico.Bucle(boca, SonidoSintetico.Agua, 0.35f);
+        if (volumenAgua > 0f) { sonido.volume = volumenAgua; sonido.Play(); }
         EfectosAgua.Salpicar(boca.position, 30, 4f, new Color(0.7f, 0.97f, 1f, 0.95f));
         if (arcoiris != null) arcoiris.SetActive(true);
     }

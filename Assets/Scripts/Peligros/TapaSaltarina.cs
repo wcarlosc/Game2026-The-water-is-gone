@@ -8,16 +8,14 @@ public class TapaSaltarina : Interactuable
     public Transform tapa;
     public Vector3 caida = new Vector3(2f, 0f, 0f);
     public event Action AlSaltar;
-    ParticleSystem chorro;
+    [Header("Objetos de la escena")]
+    public ParticleSystem chorro;
     bool usada;
 
     void Start()
     {
         textoAviso = "Sacar tapón";
         gesto = "Recoger";
-        chorro = EfectosAgua.Chorro(transform, 5f, 90, 1f, 0.09f, 10f);
-        chorro.transform.localPosition = Vector3.up * 0.3f;
-        chorro.transform.localRotation = Quaternion.Euler(-90, 0, 0);
     }
 
     public override void Interactuar(IllariController quien)

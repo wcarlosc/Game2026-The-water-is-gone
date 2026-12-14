@@ -6,22 +6,12 @@ public class ChorroVertical : MonoBehaviour
     public float encendido = 1.8f, apagado = 1.8f, altura = 3.2f, radio = 0.8f;
     public bool activo = true;
 
-    ParticleSystem chorro, niebla;
-    AudioSource sonido;
-    bool puesto;
+    [Header("Objetos de la escena")]
+    public ParticleSystem chorro;
+    public ParticleSystem niebla;
+    public AudioSource sonido;
 
-    void Start()
-    {
-        chorro = EfectosAgua.Surtidor(transform, 8f, 190);
-        var m = chorro.main;
-        m.startLifetime = 0.9f;
-        var s = chorro.shape;
-        s.angle = 5f;
-        s.radius = 0.25f;
-        niebla = EfectosAgua.Niebla(transform, 0.8f, 6f);
-        niebla.transform.localPosition = Vector3.up * altura;
-        sonido = SonidoSintetico.Bucle(transform, SonidoSintetico.Agua, 0f);
-    }
+    bool puesto;
 
     public void Apagar() { activo = false; }
 

@@ -18,7 +18,10 @@ public class AmbientePueblo : MonoBehaviour
     [Tooltip("Material de los haces de sol, para avivarlos al final.")]
     public Renderer[] haces;
 
-    AudioSource viento, agua;
+    [Range(0f, 1f)] public float volumenViento = 0.22f;
+
+    public AudioSource viento;
+
     float proxPajaro;
 
     void Awake() { Instancia = this; }
@@ -26,7 +29,7 @@ public class AmbientePueblo : MonoBehaviour
 
     void Start()
     {
-        viento = SonidoSintetico.Bucle(transform, SonidoSintetico.Viento, 0.22f, 0f);
+        if (viento != null) viento.volume = volumenViento;
         proxPajaro = Time.time + 3f;
     }
 

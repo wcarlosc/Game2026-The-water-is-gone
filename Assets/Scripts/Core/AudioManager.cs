@@ -10,6 +10,7 @@ public class AudioManager : MonoBehaviour
     {
         get
         {
+            if (instancia == null) instancia = FindAnyObjectByType<AudioManager>();
             if (instancia == null)
             {
                 var go = new GameObject("AudioManager");
@@ -31,8 +32,9 @@ public class AudioManager : MonoBehaviour
     [Range(0f, 1f)] public float volumenPropulsor = 0.45f;
     public float intervaloMinPropulsor = 0.06f;
 
-    AudioSource sfxSource;
-    AudioSource propulsorSource;
+    [Header("Fuentes de la escena")]
+    public AudioSource sfxSource;
+    public AudioSource propulsorSource;
     float ultimoPropulsor = -10f;
 
     void Awake()
@@ -46,8 +48,8 @@ public class AudioManager : MonoBehaviour
         instancia = this;
         DontDestroyOnLoad(gameObject);
 
-        sfxSource = CrearFuente("SFX_General", volumenGeneral);
-        propulsorSource = CrearFuente("SFX_Propulsor", volumenPropulsor);
+        if (sfxSource == null) sfxSource = CrearFuente("SFX_General", volumenGeneral);
+        if (propulsorSource == null) propulsorSource = CrearFuente("SFX_Propulsor", volumenPropulsor);
         CargarRecursosPorDefecto();
     }
 

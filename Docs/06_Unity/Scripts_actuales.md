@@ -52,38 +52,5 @@ Uno por escena, en `Sistemas/LevelManager`.
 
 ## `HUDTunel` (UI)
 
-- Se construye solo al iniciar (Canvas con textos legacy, no necesita TextMeshPro).
+- Sus paneles están en la escena, en `Sistemas/HUD/HUD_Canvas` (textos legacy, no necesita TextMeshPro).
 - Muestra barra de energía (parpadea en rojo con ≤ 3), puntaje, choques x/5, objetivo con fundido, avisos de choque y batería, y la tarjeta de resultado.
-
-## `ConstructorTuneles` (Editor)
-
-- Menú **Tools > The water is gone > Construir túneles (niveles 1 y 2)**.
-- Crea los prefabs del túnel (y las piezas de `Kit_Tunel/Piezas` que falten) y **regenera las dos escenas desde cero** con los perfiles de piso y techo, obstáculos, baterías, luces y cámara definidos en el código.
-
-> [!WARNING]
-> Ejecutarlo de nuevo **borra los cambios hechos a mano** en `LVL_01` y `LVL_02`. Usarlo solo para reconstruir desde cero.
-
-## Scripts del mapa de prueba (`Scripts/Pruebas`)
-
-### Vizcacha en tercera persona (prototipo, escena `SC_Vizcacha_3raPersona`)
-
-| `VizcachaTerceraPersona` | Valor |
-|---|---|
-| `velocidadCaminar` / `velocidadCorrer` | 1,8 / 4,5 m/s |
-| `velocidadGiro` / `aceleracion` | 720°/s / 12 |
-| `fuerzaSalto` / `gravedad` | 5,5 / −20 |
-
-Durante una acción (tag `Accion`) se queda quieta. Teclas de prueba: E Interactuar, F Palanca, Q Recoger, R Revisar, T Saludar, C Celebrar, H AjustarCasco, X RecibirDano, Z Derrota.
-
-| `CamaraTerceraPersona` | Valor |
-|---|---|
-| `distancia` (mín.-máx.) | 3,5 (1,5-7) |
-| inclinación | −15° a 70° |
-| sensibilidad ratón / mando | 0,12 / 140 |
-| `radioColision` | 0,2 |
-
-El diseño pide caminar a 2,5 m/s e inclinación de −10° a 45° ([Mecánicas y controles](../05_Sistemas/Mecanicas_y_controles.md)).
-
-### Mapa 2.5D
-
-`Player25D`, `CameraFollow25D`, `Coleccionable`, `Meta25D`: personaje caminante del mapa `Mapa25D_Prueba`. No forman parte del juego.
