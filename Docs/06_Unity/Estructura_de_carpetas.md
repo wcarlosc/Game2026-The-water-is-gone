@@ -24,13 +24,11 @@ Game2026-The-water-is-gone/
       Personajes/         PF_Dron
     Scenes/
       Niveles/            LVL_01_GaleriaCaptacion, LVL_02_TunelPresion
-      _Pruebas/           Mapa25D_Prueba, SC_Vizcacha_3raPersona
     Scripts/
       Core/               GameManager, LevelManager
       Dron/               DronController, Bateria
       UI/                 HUDTunel
-      Editor/             ConstructorTuneles
-      Pruebas/            vizcacha y cámara en 3.ª persona, mapa 2.5D de prueba
+      Editor/             ConstructorRed3D, CapturadorEvidenciasFeria, GeneradorPisoMenu, RegistroEscenasBuild
     Settings/             URP · Volumes
 ```
 

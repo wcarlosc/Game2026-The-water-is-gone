@@ -20,7 +20,7 @@ Documentación única del juego. Esta carpeta se usa como **`Docs/` en la raíz 
 | Parte | Estado |
 |---|---|
 | Niveles 1 y 2 | **Implementados** y encadenados. Falta sonido, partículas y ajuste de dificultad |
-| Vizcacha en tercera persona | **Prototipo** en `SC_Vizcacha_3raPersona` (caminar, correr, saltar, 9 acciones) |
+| Vizcacha en tercera persona | **Implementada** en los niveles 3 y 4 (`PF_Illari`) |
 | Árboles andinos (12 prefabs) | **Importados** |
 | Niveles 3 y 4 | **Implementados** (primera versión) y encadenados tras el 2. Faltan vecinos, cinemática y mejoras de animación |
 | Niveles 5 a 12 | **Diseñados**, sin construir |

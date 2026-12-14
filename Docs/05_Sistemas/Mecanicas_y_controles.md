@@ -3,7 +3,7 @@ tags: [the-water-is-gone, mecanicas]
 ---
 # Mecánicas y controles
 
-Base: `VizcachaTerceraPersona.cs` y `CamaraTerceraPersona.cs` (ya existen en `Scripts/Pruebas`). Al pasar a producción se mueven a `Scripts/Vizcacha`.
+Base: `IllariController.cs` y `CamaraIllari.cs`, en `Scripts/Vizcacha`.
 
 ## Controles
 

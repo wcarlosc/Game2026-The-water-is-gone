@@ -59,7 +59,7 @@ Total: **136 prefabs** (124 del kit y 12 árboles).
 ## Vizcacha (`Models/Vizcacha/SK_Vizcacha.fbx`)
 
 - Rig Generic, 12 clips, controlador `AC_Vizcacha` (estado `Locomocion` por `Velocidad` y 9 acciones por trigger con tag `Accion`).
-- Todavía **sin prefab**: está montada en `SC_Vizcacha_3raPersona`. Crear `Personajes/PF_Illari`.
+- Prefab: `Personajes/PF_Illari`.
 - Detalle en [Illari](../02_Personajes/Illari_vizcacha.md).
 
 ## Robot del dron (`hover_bot.glb`)
