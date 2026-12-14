@@ -21,6 +21,12 @@ EditorBuildSettings:
     path: Assets/Scenes/Niveles/LVL_04_CalleFuga.unity
     guid: 42cc2498b9402ec46926457252af3d33
   - enabled: 1
+    path: Assets/Scenes/Niveles/LVL_05_ImpulsionLadera.unity
+    guid: 0fe72f50aa201094fa0e89f62c54a402
+  - enabled: 1
+    path: Assets/Scenes/Niveles/LVL_06_CamaraRefugioPuente.unity
+    guid: 8f2f57d5a1dd23f43aad1e58f060fd85
+  - enabled: 1
     path: Assets/Scenes/Niveles/LVL_07_AislamientoFuga.unity
     guid: a728edb87eadb5c4f85422a4a77e53dd
   - enabled: 1
