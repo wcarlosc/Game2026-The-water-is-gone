@@ -169,3 +169,6 @@ Packages/packages-lock.json linguist-generated
 
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
+
+# Terrenos: son .asset binarios; sin esto Git les cambia los fines de linea y los corrompe
+TD_*.asset              -text -eol -merge -diff
