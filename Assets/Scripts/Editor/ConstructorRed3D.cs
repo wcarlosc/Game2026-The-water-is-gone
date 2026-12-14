@@ -444,10 +444,17 @@ public static class ConstructorRed3D
             null,
             tubLadera);
 
-        // Obstaculos moviles en superficie (Regla 5)
+        // Muros embudo y obstaculos moviles en superficie (impiden rodear por los bordes)
+        AgregarMuroGuia(raizEntorno, new Vector3(-3.6f, 0f, 9.0f), 6, horizontal: false);
+        AgregarMuroGuia(raizEntorno, new Vector3(-2.6f, 0f, -9.0f), 6, horizontal: false);
+        AgregarMuroGuia(raizEntorno, new Vector3(11.0f, 0f, -3.8f), 6, horizontal: true);
+        AgregarMuroGuia(raizEntorno, new Vector3(6.0f, 0f, -10.0f), 4, horizontal: false);
+
         CrearGeiserMovil(raizObstaculos, "Geiser_Cruce_1", new Vector3(-0.8f, 0f, 0.2f), 0.0f, matAmbar, matChorro);
         CrearGeiserMovil(raizObstaculos, "Geiser_Cruce_2", new Vector3(3.4f, 0f, 0.8f), 1.7f, matAmbar, matChorro);
-        CrearBarreraOscilante(raizObstaculos, "Barrera_Obra_Salud", new Vector3(5.5f, 0f, -1.8f), new Vector3(0f, 0f, 4.2f), 1.4f, raizObstaculos);
+        CrearGeiserMovil(raizObstaculos, "Geiser_Cruce_3", new Vector3(-0.8f, 0f, 3.6f), 1.4f, matAmbar, matChorro);
+        CrearGeiserMovil(raizObstaculos, "Geiser_Cruce_4", new Vector3(-0.8f, 0f, -3.4f), 2.5f, matAmbar, matChorro);
+        CrearBarreraOscilante(raizObstaculos, "Barrera_Obra_Salud", new Vector3(6.0f, 0f, -7.8f), new Vector3(0f, 0f, 3.8f), 1.25f, raizObstaculos);
 
         // Baterias de refuerzo en desvios laterales
         var pfBat = AssetDatabase.LoadAssetAtPath<GameObject>(R + "Prefabs/Kit_Tunel/PF_Bateria.prefab");
@@ -656,12 +663,18 @@ public static class ConstructorRed3D
             tubLadera,
             pasoEscalon: 0.20f);
 
-        // Obstaculos moviles cinemáticos (Regla 5)
+        // Muros embudo y obstaculos moviles cinemáticos (Regla 5)
+        AgregarMuroGuia(raizEntorno, new Vector3(-1.5f, 0f, 10.0f), 6, horizontal: false);
+        AgregarMuroGuia(raizEntorno, new Vector3(-1.5f, 0f, -10.0f), 6, horizontal: false);
+        AgregarMuroGuia(raizEntorno, new Vector3(11.0f, 0f, -4.8f), 8, horizontal: true);
+        AgregarMuroGuia(raizEntorno, new Vector3(4.0f, 0f, -11.0f), 4, horizontal: false);
+
         CrearGeiserMovil(raizObstaculos, "Geiser_N8_1", new Vector3(-1.8f, 0f, 0.5f), 0.0f, matAmbar, matChorro);
         CrearGeiserMovil(raizObstaculos, "Geiser_N8_2", new Vector3(0.5f, 0f, -1.8f), 1.3f, matAmbar, matChorro);
         CrearGeiserMovil(raizObstaculos, "Geiser_N8_3", new Vector3(5.0f, 0f, 1.2f), 2.5f, matAmbar, matChorro);
-        CrearBarreraOscilante(raizObstaculos, "Barrera_N8_Norte", new Vector3(-1.5f, 0f, 4.5f), new Vector3(4.2f, 0f, 0f), 1.35f, raizObstaculos);
-        CrearBarreraOscilante(raizObstaculos, "Barrera_N8_Sur", new Vector3(3.8f, 0f, -4.8f), new Vector3(0f, 0f, 4.0f), 1.45f, raizObstaculos);
+        CrearGeiserMovil(raizObstaculos, "Geiser_N8_4", new Vector3(-1.5f, 0f, -4.5f), 1.9f, matAmbar, matChorro);
+        CrearBarreraOscilante(raizObstaculos, "Barrera_N8_Norte", new Vector3(-1.5f, 0f, 2.0f), new Vector3(0f, 0f, 4.4f), 1.25f, raizObstaculos);
+        CrearBarreraOscilante(raizObstaculos, "Barrera_N8_Sur", new Vector3(4.0f, 0f, -8.6f), new Vector3(0f, 0f, 3.8f), 1.30f, raizObstaculos);
 
         // Baterias
         var pfBat = AssetDatabase.LoadAssetAtPath<GameObject>(R + "Prefabs/Kit_Tunel/PF_Bateria.prefab");
@@ -827,13 +840,17 @@ public static class ConstructorRed3D
         var vLadera = CrearConsolaValvula("Valvula_Ladera", "V5_Ladera", "Ramal Ladera (42 m)",
             new Vector3(8.5f, 0f, 1.2f), esBinaria: false, aperturaObjetivo: 1.00f, raizValvulas, matSeca, matCian, null, tubLadera, 0.10f);
 
-        // Obstaculos moviles (Regla 5)
+        // Muros embudo y obstaculos moviles (Regla 5)
+        AgregarMuroGuia(raizEntorno, new Vector3(-14.0f, 0f, 0.0f), 6, horizontal: true);
+        AgregarMuroGuia(raizEntorno, new Vector3(13.0f, 0f, -4.8f), 8, horizontal: true);
+        AgregarMuroGuia(raizEntorno, new Vector3(7.5f, 0f, -12.0f), 4, horizontal: false);
+
         CrearGeiserMovil(raizObstaculos, "Geiser_N9_1", new Vector3(-5.2f, 0f, 1.5f), 0.0f, matAmbar, matChorro);
         CrearGeiserMovil(raizObstaculos, "Geiser_N9_2", new Vector3(-0.8f, 0f, -1.2f), 1.1f, matAmbar, matChorro);
         CrearGeiserMovil(raizObstaculos, "Geiser_N9_3", new Vector3(3.2f, 0f, 1.8f), 2.2f, matAmbar, matChorro);
         CrearGeiserMovil(raizObstaculos, "Geiser_N9_4", new Vector3(4.2f, 0f, -3.8f), 0.7f, matAmbar, matChorro);
-        CrearBarreraOscilante(raizObstaculos, "Barrera_N9_Oeste", new Vector3(-6.5f, 0f, -1.8f), new Vector3(4.4f, 0f, 0f), 1.4f, raizObstaculos);
-        CrearBarreraOscilante(raizObstaculos, "Barrera_N9_Este", new Vector3(7.2f, 0f, -3.5f), new Vector3(0f, 0f, 4.2f), 1.5f, raizObstaculos);
+        CrearBarreraOscilante(raizObstaculos, "Barrera_N9_Oeste", new Vector3(-10.2f, 0f, -0.4f), new Vector3(4.6f, 0f, 0f), 1.30f, raizObstaculos);
+        CrearBarreraOscilante(raizObstaculos, "Barrera_N9_Este", new Vector3(7.5f, 0f, -9.4f), new Vector3(0f, 0f, 4.4f), 1.30f, raizObstaculos);
 
         // Baterias
         var pfBat = AssetDatabase.LoadAssetAtPath<GameObject>(R + "Prefabs/Kit_Tunel/PF_Bateria.prefab");
@@ -970,6 +987,12 @@ public static class ConstructorRed3D
         return raiz;
     }
 
+    static void AgregarMuroGuia(Transform padre, Vector3 centro, int largo, bool horizontal)
+    {
+        Vector3 tamCollider = horizontal ? new Vector3(largo, 1.2f, 0.5f) : new Vector3(0.5f, 1.2f, largo);
+        AgregarMuroPerimetral(padre, centro, tamCollider, horizontal, largo);
+    }
+
     static void AgregarMuroPerimetral(Transform padre, Vector3 centro, Vector3 tamCollider, bool horizontal, int largo)
     {
         var colGo = new GameObject("MuroCol");
@@ -982,7 +1005,7 @@ public static class ConstructorRed3D
         Vector3 euler = horizontal ? Vector3.zero : new Vector3(0f, 90f, 0f);
         for (int s = -largo / 2 + 1; s < largo / 2; s += 2)
         {
-            Vector3 pos = horizontal ? new Vector3(s, 0f, centro.z) : new Vector3(centro.x, 0f, s);
+            Vector3 pos = horizontal ? new Vector3(centro.x + s, 0f, centro.z) : new Vector3(centro.x, 0f, centro.z + s);
             Poner("Muros/muro_bajo", pos, euler, Vector3.one, padre);
         }
     }
